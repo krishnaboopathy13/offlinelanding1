@@ -3,205 +3,538 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OfflineHire — Walk-in Drive Management Platform</title>
-<meta name="description" content="13 interview statuses, queue tracking, 5 login roles, 63+ integrations. Free 7-day trial.">
+<title>OfflineHire &#8212; Walk-in Drives, Finally Digitized</title>
+<meta name="description" content="The operating system for walk-in recruitment drives. v7 with Claude AI powering resume scanning, role matching, interview questions, feedback summarization, and live drive insights. 13 statuses, queue tracking, offline-first.">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;600&display=swap');
-:root{--bg:#06080e;--bg1:#0c1018;--bg2:#131a28;--bg3:#1b2437;--bd:#1f2b3e;--bd1:#2c3b54;--t0:#f1f5f9;--t1:#c8d2e0;--t2:#8a99b0;--t3:#556275;--blue:#3b82f6;--blueD:rgba(59,130,246,.1);--blueG:rgba(59,130,246,.3);--cyan:#22d3ee;--grn:#34d399;--grnD:rgba(52,211,153,.1);--amb:#fbbf24;--vio:#a78bfa;--vioD:rgba(167,139,250,.1);--rose:#fb7185;--red:#ef4444;--teal:#2dd4bf;--font:'Poppins',system-ui,sans-serif;--mono:'Fira Code',Consolas,monospace}
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{font-family:var(--font);background:var(--bg);color:var(--t0);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}.c{max-width:1100px;margin:0 auto;padding:0 1.5rem}
-.ao{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}.ao.v{opacity:1;transform:none}.d1{transition-delay:.06s}.d2{transition-delay:.12s}.d3{transition-delay:.18s}.d4{transition-delay:.24s}
-.nv{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(6,8,14,.84);backdrop-filter:blur(14px);border-bottom:1px solid rgba(31,43,62,.5)}
-.nv-in{display:flex;align-items:center;justify-content:space-between;padding:.65rem 1.5rem;max-width:1100px;margin:0 auto}
-.nv-b{display:flex;align-items:center;gap:.5rem;font-weight:800;font-size:1.05rem;letter-spacing:-.02em}
-.nv-m{width:30px;height:30px;background:linear-gradient(135deg,var(--blue),var(--vio));border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:.55rem}
-.nv-i{display:flex;align-items:center;gap:1.3rem}.nv-i a{font-size:.82rem;color:var(--t2);font-weight:500;transition:color .2s}.nv-i a:hover{color:var(--t0)}
-.nv-c{padding:.4rem .9rem;background:var(--blue);color:#fff!important;border-radius:7px;font-weight:600;font-size:.8rem}
-.nv-h{display:none;background:none;border:none;color:var(--t1);cursor:pointer}
-@media(max-width:680px){.nv-i{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg1);flex-direction:column;padding:.85rem;border-bottom:1px solid var(--bd);gap:.65rem}.nv-i.open{display:flex}.nv-h{display:block}}
-.hero{padding:7.5rem 0 4.5rem;position:relative;overflow:hidden}.hero::before{content:'';position:absolute;width:650px;height:450px;top:-160px;left:-60px;background:radial-gradient(ellipse,rgba(59,130,246,.06),transparent 70%);pointer-events:none}
-.hero-in{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center;position:relative;z-index:1}
-.hero-bg{display:inline-flex;align-items:center;gap:.35rem;padding:.25rem .75rem;background:var(--blueD);border:1px solid rgba(59,130,246,.2);border-radius:18px;font-size:.7rem;font-weight:600;color:var(--blue);margin-bottom:1.2rem}
-.hero-dot{width:5px;height:5px;background:var(--blue);border-radius:50%;animation:dp 2s infinite}
-@keyframes dp{0%,100%{opacity:1}50%{opacity:.3}}
-.hero h1{font-size:clamp(2.2rem,5vw,3.2rem);font-weight:800;letter-spacing:-.045em;line-height:1.08;margin-bottom:1.1rem}
-.grad{background:linear-gradient(135deg,var(--blue),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.hero p{font-size:1.05rem;color:var(--t2);max-width:470px;margin-bottom:1.6rem;line-height:1.7}
-.hb{display:flex;gap:.5rem;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:.35rem;padding:.62rem 1.25rem;border-radius:8px;font-size:.85rem;font-weight:600;border:none;cursor:pointer;transition:all .2s;font-family:var(--font)}.btn:active{transform:scale(.97)}
-.btn-b{background:var(--blue);color:#fff;box-shadow:0 3px 14px var(--blueG)}.btn-b:hover{background:#2563eb;transform:translateY(-1px)}
-.btn-w{background:#25D366;color:#fff}.btn-w:hover{background:#1fb855;transform:translateY(-1px)}
-.btn-g{background:var(--bg2);color:var(--t1);border:1px solid var(--bd)}.btn-g:hover{border-color:var(--bd1)}
-.mk{background:var(--bg1);border:1px solid var(--bd);border-radius:11px;overflow:hidden;box-shadow:0 16px 50px rgba(0,0,0,.4)}
-.mk-b{display:flex;gap:.22rem;padding:.38rem .5rem;background:rgba(8,11,18,.9);border-bottom:1px solid var(--bd)}.mk-d{width:6px;height:6px;border-radius:50%;background:var(--bg3)}
-.mk-bd{padding:.6rem}.mk-s{display:grid;grid-template-columns:repeat(4,1fr);gap:.25rem;margin-bottom:.45rem}
-.ms{background:var(--bg2);border:1px solid var(--bd);border-radius:5px;padding:.3rem .35rem}
-.ms small{display:block;font-size:.38rem;color:var(--t3);text-transform:uppercase;font-weight:600}.ms b{font-size:.72rem;font-family:var(--mono);font-weight:700}
-.mk-r{display:flex;align-items:center;justify-content:space-between;padding:.22rem .3rem;border-bottom:1px solid var(--bd);font-size:.52rem}.mk-r:last-child{border-bottom:none}
-.mk-p{padding:1px 5px;border-radius:4px;font-size:.4rem;font-weight:700}
-@media(max-width:780px){.hero-in{grid-template-columns:1fr;text-align:center}.hero p{margin:0 auto 1.5rem}.hb{justify-content:center}}
-.sec{padding:4rem 0}.sl{font-size:.72rem;text-transform:uppercase;letter-spacing:.16em;font-weight:700;margin-bottom:.55rem;font-family:var(--mono)}
-.st{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;letter-spacing:-.045em;line-height:1.12;margin-bottom:.55rem}
-.sd{font-size:.95rem;color:var(--t2);max-width:540px;margin-bottom:2rem;line-height:1.7}
-.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.85rem}
-.cd{background:var(--bg2);border:1px solid var(--bd);border-radius:11px;padding:1.2rem;transition:all .25s}.cd:hover{border-color:var(--blue);transform:translateY(-2px)}
-.cd-i{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.05rem;margin-bottom:.65rem}
-.cd h3{font-size:.92rem;font-weight:700;margin-bottom:.3rem}.cd p{font-size:.8rem;color:var(--t2);line-height:1.6}
-.ft2{position:relative;overflow:hidden}.ftb{position:absolute;top:0;left:0;right:0;height:3px}
-.ft2:nth-child(1) .ftb{background:var(--blue)}.ft2:nth-child(2) .ftb{background:var(--grn)}.ft2:nth-child(3) .ftb{background:var(--vio)}.ft2:nth-child(4) .ftb{background:var(--amb)}.ft2:nth-child(5) .ftb{background:var(--cyan)}.ft2:nth-child(6) .ftb{background:var(--rose)}.ft2:nth-child(7) .ftb{background:#f472b6}.ft2:nth-child(8) .ftb{background:#60a5fa}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem;counter-reset:step}
-.step{text-align:center}.step-n{counter-increment:step;display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0 auto .75rem;border-radius:50%;background:var(--blueD);border:2px solid var(--blue);font-family:var(--mono);font-size:1rem;font-weight:700;color:var(--blue)}.step-n::after{content:counter(step)}
-.step h4{font-size:.88rem;font-weight:700;margin-bottom:.25rem}.step p{font-size:.78rem;color:var(--t2);line-height:1.5}
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Cabinet+Grotesk:wght@400;500;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+:root{
+--bg:#04060c;--s1:#080d18;--s2:#0d1420;--s3:#131c2d;--bd:rgba(255,255,255,.06);--bd2:rgba(255,255,255,.1);
+--w:#f0f4ff;--t1:#c4cee0;--t2:#8899b4;--t3:#5a6b84;--t4:#3d4e66;
+--ac:#636cff;--ac2:#818aff;--acG:rgba(99,108,255,.12);--acS:rgba(99,108,255,.25);
+--cy:#00e5c8;--cyG:rgba(0,229,200,.1);--gr:#2dcc70;--grG:rgba(45,204,112,.1);
+--am:#ffbe2e;--amG:rgba(255,190,46,.08);--rs:#ff6b8a;--rsG:rgba(255,107,138,.08);
+--rd:#ff4757;
+--h:'Cabinet Grotesk','Space Grotesk',system-ui,sans-serif;
+--b:'Instrument Sans','Space Grotesk',system-ui,sans-serif;
+--m:'IBM Plex Mono',monospace
+}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--b);background:var(--bg);color:var(--t1);line-height:1.72;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}::selection{background:var(--acS);color:#fff}
+
+/* GRAIN */
+body::after{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.rv{opacity:0;transform:translateY(32px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}.rv.vis{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}.rv.d4{transition-delay:.4s}.rv.d5{transition-delay:.5s}.rv.d6{transition-delay:.6s}.rv.d7{transition-delay:.7s}
+.mx{max-width:1180px;margin:0 auto;padding:0 2rem}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;padding:.7rem 0}
+nav::before{content:'';position:absolute;inset:0;background:rgba(4,6,12,.65);backdrop-filter:blur(24px) saturate(1.4);border-bottom:1px solid var(--bd)}
+nav .mx{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.logo{display:flex;align-items:center;gap:.65rem;font-family:var(--h);font-weight:800;font-size:1.15rem;letter-spacing:-.03em;color:var(--w)}
+.logo-mark{width:36px;height:36px;background:linear-gradient(135deg,var(--ac),#00e5c8);border-radius:11px;display:grid;place-items:center;font-size:.6rem;font-weight:800;color:#000;letter-spacing:0}
+.nl{display:flex;align-items:center;gap:1.8rem}.nl a{font-size:.82rem;color:var(--t3);font-weight:500;transition:color .25s;letter-spacing:-.01em}.nl a:hover{color:var(--w)}
+.nl-cta{padding:.48rem 1.15rem;background:var(--ac);color:#000!important;border-radius:9px;font-weight:600;font-size:.8rem;transition:all .25s;box-shadow:0 2px 12px var(--acS)}.nl-cta:hover{background:var(--ac2);transform:translateY(-1px)}
+.ham{display:none;background:none;border:none;color:var(--t2);cursor:pointer}
+@media(max-width:768px){.nl{display:none;position:absolute;top:calc(100% + 1px);left:0;right:0;background:rgba(8,13,24,.97);backdrop-filter:blur(20px);flex-direction:column;padding:1.2rem;gap:.85rem;border-bottom:1px solid var(--bd)}.nl.open{display:flex}.ham{display:block}}
+
+/* HERO */
+.hero{padding:9rem 0 5.5rem;position:relative;overflow:hidden;min-height:100vh;display:flex;align-items:center}
+.hero-bg{position:absolute;inset:0}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:.6;animation:orb 18s ease-in-out infinite alternate}
+.hero-orb.a{width:600px;height:600px;background:rgba(99,108,255,.1);top:-180px;left:-120px}
+.hero-orb.b{width:450px;height:450px;background:rgba(0,229,200,.07);bottom:-100px;right:-80px;animation-delay:-9s}
+.hero-orb.c{width:350px;height:350px;background:rgba(255,107,138,.05);top:30%;right:15%;animation-delay:-5s}
+@keyframes orb{0%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,30px) scale(1.15)}100%{transform:translate(-20px,15px) scale(.95)}}
+.hero-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(99,108,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(99,108,255,.02) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 55% 50% at 50% 35%,#000 20%,transparent)}
+.hero .mx{position:relative;z-index:2;text-align:center;max-width:840px}
+.hero-chip{display:inline-flex;align-items:center;gap:.5rem;padding:.35rem 1rem;background:rgba(99,108,255,.08);border:1px solid rgba(99,108,255,.15);border-radius:24px;font-size:.72rem;font-weight:600;color:var(--ac2);margin-bottom:2rem;font-family:var(--m);letter-spacing:.02em}
+.hero-chip .pulse{width:7px;height:7px;background:var(--ac);border-radius:50%;box-shadow:0 0 8px var(--ac);animation:blink 2.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-family:var(--h);font-size:clamp(2.8rem,7vw,5rem);font-weight:900;letter-spacing:-.06em;line-height:.98;margin-bottom:1.5rem;color:var(--w)}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--ac) 0%,#00e5c8 50%,var(--ac) 100%);background-size:200% 200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 4s ease infinite}
+@keyframes shimmer{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.hero-p{font-size:1.18rem;color:var(--t2);max-width:560px;margin:0 auto 2.2rem;line-height:1.75;font-weight:400}
+.hero-acts{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-bottom:3.5rem}
+.btn{display:inline-flex;align-items:center;gap:.45rem;padding:.75rem 1.65rem;border-radius:11px;font-size:.9rem;font-weight:600;border:none;cursor:pointer;transition:all .3s cubic-bezier(.16,1,.3,1);font-family:var(--b);letter-spacing:-.01em}
+.btn:active{transform:scale(.96)}
+.btn-ac{background:var(--ac);color:#000;box-shadow:0 4px 24px var(--acS)}.btn-ac:hover{background:var(--ac2);transform:translateY(-2px);box-shadow:0 8px 32px var(--acS)}
+.btn-wa{background:rgba(37,211,102,.12);color:#25D366;border:1px solid rgba(37,211,102,.2)}.btn-wa:hover{background:rgba(37,211,102,.2);transform:translateY(-2px)}
+.btn-gh{background:rgba(255,255,255,.04);color:var(--t1);border:1px solid var(--bd)}.btn-gh:hover{background:rgba(255,255,255,.07);border-color:var(--bd2)}
+
+/* HERO WINDOW */
+.hero-win{max-width:940px;margin:0 auto;border-radius:18px;overflow:hidden;border:1px solid var(--bd2);background:rgba(8,13,24,.6);backdrop-filter:blur(12px);box-shadow:0 50px 120px rgba(0,0,0,.6),0 0 1px rgba(255,255,255,.05),inset 0 1px 0 rgba(255,255,255,.04)}
+.hw-bar{display:flex;align-items:center;gap:5px;padding:.55rem .85rem;background:rgba(4,6,12,.6);border-bottom:1px solid var(--bd)}
+.hw-d{width:9px;height:9px;border-radius:50%}.hw-d:nth-child(1){background:#ff5f57}.hw-d:nth-child(2){background:#febc2e}.hw-d:nth-child(3){background:#28c840}
+.hw-url{margin-left:.7rem;padding:.18rem .6rem;background:rgba(255,255,255,.04);border-radius:6px;font-size:.6rem;color:var(--t4);font-family:var(--m)}
+.hw-body{padding:1.1rem}
+.hw-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem;margin-bottom:.7rem}
+.hw-s{background:rgba(255,255,255,.025);border:1px solid var(--bd);border-radius:10px;padding:.55rem .6rem}
+.hw-s small{display:block;font-size:.42rem;color:var(--t4);text-transform:uppercase;font-weight:600;letter-spacing:.08em;margin-bottom:.2rem}.hw-s b{font-size:.88rem;font-family:var(--m);font-weight:600}
+.hw-row{display:flex;align-items:center;justify-content:space-between;padding:.32rem .45rem;border-bottom:1px solid var(--bd);font-size:.56rem;color:var(--t2)}.hw-row:last-child{border:none}
+.hw-pill{padding:2px 7px;border-radius:6px;font-size:.44rem;font-weight:600}.hw-q{font-family:var(--m);font-weight:600}
+
+/* PROOF */
+.proof{padding:2rem 0;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);background:rgba(8,13,24,.5)}
+.proof-in{display:flex;align-items:center;justify-content:center;gap:3rem;flex-wrap:wrap}
+.proof small{font-size:.6rem;text-transform:uppercase;letter-spacing:.18em;color:var(--t4);font-weight:600;font-family:var(--m)}
+.proof-l{display:flex;gap:2.2rem;opacity:.3}.proof-l span{font-size:1.05rem;font-weight:700;color:var(--t2);font-family:var(--h);letter-spacing:-.02em}
+
+/* SECTION */
+.sec{padding:6rem 0;position:relative}
+.sec-tag{font-size:.7rem;font-family:var(--m);text-transform:uppercase;letter-spacing:.18em;font-weight:600;margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem}
+.sec-tag::before{content:'';width:24px;height:1px}
+.sec-title{font-family:var(--h);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;letter-spacing:-.05em;line-height:1.05;margin-bottom:.7rem;color:var(--w)}
+.sec-desc{font-size:1.05rem;color:var(--t3);max-width:520px;margin-bottom:3rem;line-height:1.75}
+.sec-c{text-align:center}.sec-c .sec-desc{margin-left:auto;margin-right:auto}
+
+/* BENTO */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:.65rem}
+.bc{background:rgba(255,255,255,.02);border:1px solid var(--bd);border-radius:16px;padding:1.5rem;position:relative;overflow:hidden;transition:all .35s cubic-bezier(.16,1,.3,1)}
+.bc:hover{background:rgba(255,255,255,.035);border-color:var(--bd2);transform:translateY(-4px)}
+.bc-glow{position:absolute;top:-30px;right:-30px;width:100px;height:100px;border-radius:50%;filter:blur(40px);opacity:0;transition:opacity .4s}.bc:hover .bc-glow{opacity:1}
+.bc-ico{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:1.2rem;margin-bottom:1rem;position:relative;z-index:1}
+.bc h3{font-family:var(--h);font-size:.98rem;font-weight:700;margin-bottom:.4rem;color:var(--w);letter-spacing:-.02em;position:relative;z-index:1}
+.bc p{font-size:.8rem;color:var(--t3);line-height:1.6;position:relative;z-index:1}
+.bc.span2{grid-column:span 2}
+@media(max-width:900px){.bento{grid-template-columns:repeat(2,1fr)}.bc.span2{grid-column:span 1}}
+@media(max-width:550px){.bento{grid-template-columns:1fr}}
+
+/* STEPS */
+.st-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;counter-reset:s}
+.st-card{text-align:center;padding:1.5rem 1rem;background:rgba(255,255,255,.015);border:1px solid var(--bd);border-radius:16px;transition:all .3s}.st-card:hover{background:rgba(255,255,255,.03);transform:translateY(-3px)}
+.st-n{counter-increment:s;display:grid;place-items:center;width:48px;height:48px;margin:0 auto 1rem;border-radius:50%;background:var(--acG);border:1px solid rgba(99,108,255,.2);font-family:var(--m);font-size:1rem;font-weight:600;color:var(--ac2)}.st-n::after{content:counter(s)}
+.st-card h4{font-family:var(--h);font-size:.95rem;font-weight:700;margin-bottom:.3rem;color:var(--w);letter-spacing:-.02em}.st-card p{font-size:.78rem;color:var(--t3);line-height:1.55}
+@media(max-width:700px){.st-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* INTEGRATIONS */
 .ig{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
-.ig-c{display:flex;align-items:center;gap:.35rem;padding:.35rem .72rem;background:var(--bg2);border:1px solid var(--bd);border-radius:8px;font-size:.74rem;font-weight:500;color:var(--t1);transition:all .2s}.ig-c:hover{border-color:var(--bd1);transform:translateY(-1px)}
-.ig-d{width:7px;height:7px;border-radius:2px;flex-shrink:0}
-.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.9rem}
-.pc{background:var(--bg2);border:1px solid var(--bd);border-radius:14px;padding:1.5rem 1.3rem;position:relative;transition:all .25s}
-.pc.pop{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue),0 5px 20px var(--blueG)}
-.pc-tag{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--blue);color:#fff;font-size:.55rem;font-weight:700;padding:.18rem .65rem;border-radius:10px;text-transform:uppercase}
-.pc h3{font-size:1rem;font-weight:800;margin-bottom:.4rem}
-.pc-p{font-family:var(--mono);font-size:2.1rem;font-weight:700;letter-spacing:-.03em}.pc-per{font-size:.7rem;color:var(--t3);margin-bottom:1.1rem}
-.pc-f{font-size:.78rem;color:var(--t2);padding:.2rem 0;display:flex;align-items:flex-start;gap:.35rem}.pc-f .ck{color:var(--grn);font-weight:700;flex-shrink:0}
-.pc-bt{display:block;width:100%;padding:.65rem;border:none;border-radius:8px;font-family:var(--font);font-size:.85rem;font-weight:700;cursor:pointer;margin-top:1.15rem;text-align:center;transition:all .2s;text-decoration:none}
-.pc-bt.pri{background:var(--blue);color:#fff}.pc-bt.pri:hover{background:#2563eb}
-.pc-bt.sec2{background:var(--bg3);color:var(--t1);border:1px solid var(--bd)}.pc-bt.sec2:hover{border-color:var(--bd1)}
-.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:.75rem}
-.tc{background:var(--bg2);border:1px solid var(--bd);border-radius:11px;padding:1.15rem}
-.tc .qt{font-size:.85rem;color:var(--t1);line-height:1.65;font-style:italic;margin-bottom:.75rem}
-.tc-w{display:flex;align-items:center;gap:.4rem}.tc-a{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:700;color:#fff}
-.tc-n{font-size:.78rem;font-weight:700}.tc-r{font-size:.6rem;color:var(--t3)}
-.fl{max-width:640px;margin:0 auto}.fq{border-bottom:1px solid var(--bd);padding:1rem 0}
-.fq-q{display:flex;justify-content:space-between;align-items:center;gap:.8rem;font-size:.92rem;font-weight:700;cursor:pointer;color:var(--t0);user-select:none}.fq-q:hover{color:var(--blue)}
-.fq-q .ar{transition:transform .3s;font-size:.65rem;color:var(--t3)}.fq.open .fq-q .ar{transform:rotate(180deg)}
-.fq-a{max-height:0;overflow:hidden;transition:max-height .35s,padding .35s;font-size:.84rem;color:var(--t2);line-height:1.7}.fq.open .fq-a{max-height:300px;padding-top:.6rem}
-.cs{padding:4.5rem 0;text-align:center;position:relative;overflow:hidden}
-.cs::before{content:'';position:absolute;top:50%;left:50%;width:400px;height:300px;background:radial-gradient(ellipse,rgba(59,130,246,.06),transparent 70%);transform:translate(-50%,-50%);pointer-events:none}
-.lf{max-width:440px;margin:0 auto;background:var(--bg2);border:1px solid var(--bd);border-radius:14px;padding:1.6rem;text-align:left;position:relative;z-index:1}
-.lf h3{font-size:1.15rem;font-weight:800;text-align:center;margin-bottom:.3rem}
-.lf .ls{font-size:.78rem;color:var(--t2);text-align:center;margin-bottom:1.2rem}
-.lg{margin-bottom:.75rem}.ll{display:block;font-size:.72rem;font-weight:600;color:var(--t2);margin-bottom:.22rem}
-.li,.lsel,.lta{width:100%;padding:.55rem .7rem;background:var(--bg);border:1px solid var(--bd);border-radius:7px;color:var(--t0);font-family:var(--font);font-size:.84rem;outline:none;transition:border .2s,box-shadow .2s}
-.li:focus,.lsel:focus,.lta:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,130,246,.14)}
-.li::placeholder,.lta::placeholder{color:var(--t3)}
-.li.err{border-color:var(--red);box-shadow:0 0 0 3px rgba(239,68,68,.1)}
-.le{font-size:.65rem;color:var(--red);margin-top:.15rem;display:none}
-.lsel{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23556275' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .55rem center;padding-right:1.6rem}
-.lta{resize:vertical;min-height:44px}.lr{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
-@media(max-width:480px){.lr{grid-template-columns:1fr}}
-.lb{width:100%;padding:.7rem;border:none;border-radius:8px;background:var(--blue);color:#fff;font-family:var(--font);font-size:.88rem;font-weight:700;cursor:pointer;margin-top:.25rem;transition:all .2s}.lb:hover{background:#2563eb}
-.ln{text-align:center;font-size:.62rem;color:var(--t3);margin-top:.55rem}
-.lok{display:none;text-align:center;padding:1.2rem}.lok .big{font-size:1.8rem;margin-bottom:.5rem}.lok h4{font-size:1rem;font-weight:800;margin-bottom:.25rem}.lok p{font-size:.8rem;color:var(--t2);margin-bottom:.7rem}.lok-b{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap}
-.ft3{padding:2rem 0 1.2rem;border-top:1px solid var(--bd);background:var(--bg1)}
-.ft-in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1.5rem}.ft-br{max-width:260px}.ft-br p{font-size:.74rem;color:var(--t3);margin-top:.4rem;line-height:1.55}
-.ft-cs{display:flex;gap:2rem}.ft-col h4{font-size:.6rem;text-transform:uppercase;letter-spacing:.1em;color:var(--t3);font-weight:700;margin-bottom:.5rem}
-.ft-col a{display:block;font-size:.78rem;color:var(--t2);padding:.12rem 0;transition:color .2s}.ft-col a:hover{color:var(--t0)}
-.ft-bt{margin-top:1.1rem;padding-top:.9rem;border-top:1px solid var(--bd);display:flex;justify-content:space-between;font-size:.62rem;color:var(--t3);flex-wrap:wrap;gap:.3rem}
-.flt{position:fixed;bottom:1.1rem;right:1.1rem;z-index:99;display:flex;flex-direction:column;gap:.45rem}
-.fb2{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all .2s;border:none;cursor:pointer}.fb2:hover{transform:scale(1.1)}
-.fw{background:#25D366;box-shadow:0 3px 14px rgba(37,211,102,.3)}.fw svg{width:24px;height:24px;fill:#fff}
-.fc{background:var(--blue);box-shadow:0 3px 14px var(--blueG)}.fc svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2}
-.ao2{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);z-index:9999;display:none;align-items:center;justify-content:center}.ao2.open{display:flex}
-.ab{background:var(--bg1);border:1px solid var(--bd);border-radius:13px;width:94%;max-width:660px;max-height:84vh;overflow-y:auto;padding:1.6rem;position:relative}.ab h2{font-size:1.05rem;font-weight:800}
-.ax{position:absolute;top:.75rem;right:.75rem;background:none;border:none;color:var(--t3);font-size:1.1rem;cursor:pointer}
-.ap{display:flex;gap:.4rem;margin:.75rem 0}.ap input{flex:1;padding:.48rem .65rem;background:var(--bg);border:1px solid var(--bd);border-radius:7px;color:var(--t0);font-family:var(--font);font-size:.82rem;outline:none}
-.ap button{padding:.48rem .8rem;background:var(--blue);color:#fff;border:none;border-radius:7px;font-family:var(--font);font-weight:700;cursor:pointer;font-size:.8rem}
-.at{width:100%;border-collapse:collapse;font-size:.72rem;margin:.65rem 0}
-.at th{text-align:left;padding:.38rem .35rem;font-size:.55rem;text-transform:uppercase;color:var(--t3);border-bottom:1px solid var(--bd);background:var(--bg);font-weight:700}
-.at td{padding:.38rem .35rem;border-bottom:1px solid var(--bd);color:var(--t1);white-space:nowrap}
-.sp{padding:1.5rem 0;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);background:var(--bg1);text-align:center}
-.sp small{display:block;font-size:.6rem;text-transform:uppercase;letter-spacing:.14em;color:var(--t3);font-weight:700;margin-bottom:.7rem}
-.sp-l{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;opacity:.4}.sp-l span{font-size:.95rem;font-weight:700;color:var(--t2)}
-@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+.ig-c{display:flex;align-items:center;gap:.4rem;padding:.42rem .9rem;background:rgba(255,255,255,.025);border:1px solid var(--bd);border-radius:10px;font-size:.78rem;font-weight:500;color:var(--t2);transition:all .25s}.ig-c:hover{background:rgba(255,255,255,.05);border-color:var(--bd2);transform:translateY(-1px)}
+.ig-d{width:8px;height:8px;border-radius:3px}
+.ig-label{font-size:.68rem;font-weight:600;color:var(--t4);text-transform:uppercase;letter-spacing:.16em;margin:.9rem 0 .6rem;font-family:var(--m)}
+
+/* PRICING */
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem}
+.pc{background:rgba(255,255,255,.02);border:1px solid var(--bd);border-radius:18px;padding:1.7rem 1.4rem;position:relative;transition:all .35s}
+.pc:hover{transform:translateY(-4px);background:rgba(255,255,255,.035)}
+.pc.pop{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac),0 12px 40px rgba(99,108,255,.12)}
+.pc-tag{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--ac);color:#000;font-size:.58rem;font-weight:700;padding:.25rem .85rem;border-radius:12px;text-transform:uppercase;font-family:var(--m);letter-spacing:.03em}
+.pc h3{font-family:var(--h);font-size:1.05rem;font-weight:700;margin-bottom:.5rem;color:var(--w);letter-spacing:-.02em}
+.pc-p{font-family:var(--m);font-size:2.3rem;font-weight:600;letter-spacing:-.04em;margin-bottom:.1rem}
+.pc-per{font-size:.72rem;color:var(--t4);margin-bottom:1.3rem}
+.pc-f{font-size:.8rem;color:var(--t3);padding:.24rem 0;display:flex;gap:.4rem}.pc-f .ck{color:var(--cy);font-weight:600}
+.pc-btn{display:block;width:100%;padding:.7rem;border:none;border-radius:11px;font-family:var(--b);font-size:.85rem;font-weight:600;cursor:pointer;margin-top:1.3rem;text-align:center;transition:all .25s;text-decoration:none;letter-spacing:-.01em}
+.pc-btn.pri{background:var(--ac);color:#000}.pc-btn.pri:hover{background:var(--ac2)}
+.pc-btn.sec{background:rgba(255,255,255,.04);color:var(--t1);border:1px solid var(--bd)}.pc-btn.sec:hover{background:rgba(255,255,255,.07)}
+@media(max-width:900px){.pg{grid-template-columns:repeat(2,1fr)}}@media(max-width:550px){.pg{grid-template-columns:1fr}}
+
+/* TESTIMONIALS */
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+.tc{background:rgba(255,255,255,.02);border:1px solid var(--bd);border-radius:16px;padding:1.5rem;transition:all .3s}.tc:hover{background:rgba(255,255,255,.035);transform:translateY(-2px)}
+.tc-q{font-size:.9rem;color:var(--t1);line-height:1.7;margin-bottom:1rem;font-style:italic}
+.tc-w{display:flex;align-items:center;gap:.55rem}.tc-av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:.62rem;font-weight:700;color:#000}
+.tc-nm{font-size:.82rem;font-weight:700;color:var(--w);font-family:var(--h)}.tc-rl{font-size:.62rem;color:var(--t4)}
+@media(max-width:700px){.tg{grid-template-columns:1fr}}
+
+/* FAQ */
+.fq-list{max-width:700px;margin:0 auto}
+.fq{border-bottom:1px solid var(--bd);padding:1.15rem 0}
+.fq-q{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:var(--h);font-size:.98rem;font-weight:700;cursor:pointer;color:var(--w);user-select:none;letter-spacing:-.02em}.fq-q:hover{color:var(--ac2)}
+.fq-q .ar{transition:transform .3s;font-size:.55rem;color:var(--t4);flex-shrink:0}.fq.open .fq-q .ar{transform:rotate(180deg)}
+.fq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s ease;font-size:.86rem;color:var(--t3);line-height:1.75}.fq.open .fq-a{max-height:300px;padding-top:.7rem}
+
+/* CTA */
+.cta-s{padding:6rem 0;text-align:center;position:relative;overflow:hidden}
+.cta-s::before{content:'';position:absolute;top:50%;left:50%;width:500px;height:400px;background:radial-gradient(ellipse,rgba(99,108,255,.06),transparent);transform:translate(-50%,-50%);pointer-events:none}
+.lf{max-width:500px;margin:0 auto;background:rgba(255,255,255,.02);border:1px solid var(--bd);border-radius:20px;padding:2.2rem;text-align:left;position:relative;z-index:1;backdrop-filter:blur(8px)}
+.lf h3{font-family:var(--h);font-size:1.25rem;font-weight:900;text-align:center;margin-bottom:.35rem;letter-spacing:-.03em;color:var(--w)}
+.lf .lfs{font-size:.82rem;color:var(--t3);text-align:center;margin-bottom:1.4rem}
+.fg{margin-bottom:.85rem}.fl{display:block;font-size:.72rem;font-weight:600;color:var(--t3);margin-bottom:.28rem;letter-spacing:.01em}
+.fi,.fsel,.fta{width:100%;padding:.62rem .85rem;background:rgba(255,255,255,.03);border:1px solid var(--bd);border-radius:10px;color:var(--w);font-family:var(--b);font-size:.86rem;outline:none;transition:all .3s}
+.fi:focus,.fsel:focus,.fta:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(99,108,255,.1)}
+.fi::placeholder,.fta::placeholder{color:var(--t4)}.fi.err{border-color:var(--rd);box-shadow:0 0 0 3px rgba(255,71,87,.1)}
+.fe{font-size:.62rem;color:var(--rd);margin-top:.18rem;display:none}
+.fsel{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235a6b84' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .65rem center;padding-right:1.8rem}
+.fta{resize:vertical;min-height:50px}.f2{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}@media(max-width:500px){.f2{grid-template-columns:1fr}}
+.fsub{width:100%;padding:.78rem;border:none;border-radius:11px;background:var(--ac);color:#000;font-family:var(--b);font-size:.92rem;font-weight:700;cursor:pointer;margin-top:.35rem;transition:all .3s;letter-spacing:-.01em}.fsub:hover{background:var(--ac2);box-shadow:0 4px 24px var(--acS)}
+.fnote{text-align:center;font-size:.6rem;color:var(--t4);margin-top:.65rem}
+.lok{display:none;text-align:center;padding:1.5rem}.lok .big{font-size:2.2rem;margin-bottom:.7rem}.lok h4{font-family:var(--h);font-size:1.1rem;font-weight:900;margin-bottom:.3rem;color:var(--w)}.lok p{font-size:.85rem;color:var(--t3);margin-bottom:.85rem}.lok-b{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap}
+
+/* FOOTER */
+.ft{padding:3rem 0 1.5rem;border-top:1px solid var(--bd);background:var(--s1)}
+.ft-g{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2.5rem}
+.ft-br p{font-size:.78rem;color:var(--t4);margin-top:.55rem;max-width:260px;line-height:1.6}
+.ft-cs{display:flex;gap:3.5rem}.ft-c h4{font-size:.56rem;text-transform:uppercase;letter-spacing:.14em;color:var(--t4);font-weight:600;margin-bottom:.65rem;font-family:var(--m)}.ft-c a{display:block;font-size:.82rem;color:var(--t3);padding:.18rem 0;transition:color .2s}.ft-c a:hover{color:var(--w)}
+.ft-bt{margin-top:1.8rem;padding-top:1.1rem;border-top:1px solid var(--bd);display:flex;justify-content:space-between;font-size:.6rem;color:var(--t4);flex-wrap:wrap;gap:.3rem}
+
+/* FLOAT */
+.flt{position:fixed;bottom:1.3rem;right:1.3rem;z-index:99;display:flex;flex-direction:column;gap:.55rem}
+.fb{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;border:none;cursor:pointer;transition:all .3s;box-shadow:0 4px 20px rgba(0,0,0,.4)}.fb:hover{transform:scale(1.12)}
+.fb-wa{background:#25D366}.fb-wa svg{width:27px;height:27px;fill:#fff}
+.fb-cl{background:var(--ac);box-shadow:0 4px 20px var(--acS)}.fb-cl svg{width:22px;height:22px;fill:none;stroke:#000;stroke-width:2}
+
+/* MODAL */
+.md-bg{position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(8px);z-index:9999;display:none;place-items:center}.md-bg.open{display:grid}
+.md-box{background:var(--s1);border:1px solid var(--bd);border-radius:18px;width:94%;max-width:700px;max-height:85vh;overflow-y:auto;padding:2.2rem;position:relative}.md-box h2{font-family:var(--h);font-size:1.15rem;font-weight:800}
+.md-x{position:absolute;top:.9rem;right:.9rem;background:none;border:none;color:var(--t4);font-size:1.2rem;cursor:pointer}
+.ad-pw{display:flex;gap:.5rem;margin:.9rem 0}.ad-pw input{flex:1;padding:.55rem .75rem;background:rgba(255,255,255,.03);border:1px solid var(--bd);border-radius:9px;color:var(--w);font-family:var(--b);font-size:.85rem;outline:none}.ad-pw button{padding:.55rem 1rem;background:var(--ac);color:#000;border:none;border-radius:9px;font-family:var(--b);font-weight:700;cursor:pointer;font-size:.82rem}
+.ad-tbl{width:100%;border-collapse:collapse;font-size:.72rem;margin:.75rem 0}.ad-tbl th{text-align:left;padding:.42rem;font-size:.55rem;text-transform:uppercase;color:var(--t4);border-bottom:1px solid var(--bd);font-weight:600;letter-spacing:.04em}.ad-tbl td{padding:.42rem;border-bottom:1px solid var(--bd);color:var(--t2);white-space:nowrap}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
 </style>
 </head>
 <body>
-<div class="nv"><div class="nv-in"><div class="nv-b"><div class="nv-m">OH</div>OfflineHire</div><button class="nv-h" onclick="document.getElementById('ni').classList.toggle('open')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button><div class="nv-i" id="ni"><a href="#features">Features</a><a href="#integrations">Integrations</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#cta" class="nv-c">Start Free Trial</a><a href="javascript:void(0)" onclick="openAdmin()" style="font-size:.62rem;color:var(--t3)">Admin</a></div></div></div>
+<nav><div class="mx"><div class="logo"><div class="logo-mark">OH</div>OfflineHire</div><button class="ham" onclick="document.getElementById('NL').classList.toggle('open')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button><div class="nl" id="NL"><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#cta" class="nl-cta">Start Free Trial</a><a href="javascript:void(0)" onclick="openA()" style="font-size:.58rem;color:var(--t4)">Admin</a></div></div></nav>
 
-<section class="hero"><div class="c"><div class="hero-in"><div class="ao">
-  <div class="hero-bg"><span class="hero-dot"></span> 13 Statuses + Queue System + Recruiter Controls</div>
-  <h1>Stop running walk-in drives <span class="grad">on paper.</span></h1>
-  <p>13 interview statuses. First-come-first-serve queue. Recruiter controls. Security check-in. 63+ integrations. Works offline.</p>
-  <div class="hb"><a href="#cta" class="btn btn-b">Start 7-Day Free Trial</a><a href="https://wa.me/919071250522?text=Hi%2C%20interested%20in%20OfflineHire!" target="_blank" class="btn btn-w">WhatsApp</a><a href="tel:+919071250522" class="btn btn-g">Call</a></div>
-</div><div class="ao d2"><div class="mk"><div class="mk-b"><div class="mk-d"></div><div class="mk-d"></div><div class="mk-d"></div></div><div class="mk-bd"><div class="mk-s"><div class="ms"><small>Total</small><b style="color:var(--blue)">384</b></div><div class="ms"><small>Pipeline</small><b style="color:var(--vio)">142</b></div><div class="ms"><small>Round 1</small><b style="color:var(--amb)">42</b></div><div class="ms"><small>Selected</small><b style="color:var(--grn)">76</b></div></div><div class="mk-r"><span style="color:var(--grn);font-family:var(--mono);font-weight:700">#1</span><span style="font-family:var(--mono);color:var(--blue)">AC-384</span><b>Arun P.</b><span class="mk-p" style="background:rgba(251,191,36,.12);color:var(--amb)">Round 1</span></div><div class="mk-r"><span style="color:var(--grn);font-family:var(--mono);font-weight:700">#2</span><span style="font-family:var(--mono);color:var(--blue)">AC-383</span><b>Meera J.</b><span class="mk-p" style="background:rgba(244,114,182,.12);color:#f472b6">HR Round</span></div><div class="mk-r"><span style="color:var(--grn);font-family:var(--mono);font-weight:700">#3</span><span style="font-family:var(--mono);color:var(--blue)">AC-382</span><b>Vikram D.</b><span class="mk-p" style="background:var(--grnD);color:var(--grn)">Selected</span></div></div></div></div></div></div></section>
-
-<div class="sp"><small>Trusted by recruitment teams at</small><div class="sp-l"><span>Optum</span><span>IBM</span><span>TCS</span><span>Infosys</span><span>Wipro</span><span>HCL</span></div></div>
-
-<section class="sec" id="features"><div class="c"><div class="sl ao" style="color:var(--blue)">Features</div><h2 class="st ao d1">Everything your drive needs. <span style="color:var(--blue)">Built by a recruiter.</span></h2><p class="sd ao d2">From registration to offer letter.</p><div class="g3">
-  <div class="cd ft2 ao"><div class="ftb"></div><div class="cd-i" style="background:var(--blueD)">&#128202;</div><h3>13 Interview Statuses</h3><p>Registered, Checked In, Screening, Round 1, Round 2, HR Round, Offer Waiting, Selected, Hold, Reject, No Show, Blacklist.</p></div>
-  <div class="cd ft2 ao d1"><div class="ftb"></div><div class="cd-i" style="background:var(--grnD)">&#128290;</div><h3>Queue System (FCFS)</h3><p>Auto queue numbers on check-in. #1, #2, #3 visible across admin, recruiter, security, and candidates.</p></div>
-  <div class="cd ft2 ao d2"><div class="ftb"></div><div class="cd-i" style="background:var(--vioD)">&#128101;</div><h3>Recruiter Controls</h3><p>8 status action buttons + notes per candidate. Recruiters own their pipeline with full accountability.</p></div>
-  <div class="cd ft2 ao d3"><div class="ftb"></div><div class="cd-i" style="background:rgba(251,191,36,.1)">&#128737;</div><h3>Security Desk</h3><p>PIN login. Two buttons: Check In + No Show. Queue position displayed. Entry time tracked.</p></div>
-  <div class="cd ft2 ao d4"><div class="ftb"></div><div class="cd-i" style="background:rgba(34,211,238,.1)">&#128241;</div><h3>Offline-First PWA</h3><p>Works without internet. IndexedDB storage. Install on any device. Auto-syncs on reconnect.</p></div>
-  <div class="cd ft2 ao"><div class="ftb"></div><div class="cd-i" style="background:rgba(251,113,133,.1)">&#128279;</div><h3>63+ Integrations</h3><p>Assessment (14), ATS (20), HR (9), VMS India (20). Full API key config per integration.</p></div>
-  <div class="cd ft2 ao d1"><div class="ftb"></div><div class="cd-i" style="background:rgba(244,114,182,.1)">&#128231;</div><h3>Bulk Invite (13+ ch)</h3><p>Email blast + WhatsApp, Teams, Slack, LinkedIn, Telegram, QR code.</p></div>
-  <div class="cd ft2 ao d2"><div class="ftb"></div><div class="cd-i" style="background:rgba(96,165,250,.1)">&#128269;</div><h3>Track Status</h3><p>Anyone checks queue position + interview status via token or email.</p></div>
-</div></div></section>
-
-<section class="sec" style="background:var(--bg1);text-align:center"><div class="c"><div class="sl ao" style="color:var(--cyan)">How It Works</div><h2 class="st ao d1" style="max-width:440px;margin:0 auto .5rem">Live in <span style="color:var(--cyan)">3 minutes.</span></h2><p class="sd ao d2" style="margin:0 auto 2rem">No IT team required.</p><div class="steps"><div class="step ao"><div class="step-n"></div><h4>Create Drive</h4><p>Org, title, date, venue, positions, recruiters.</p></div><div class="step ao d1"><div class="step-n"></div><h4>Send Invites</h4><p>Bulk email, WhatsApp, 13+ channels.</p></div><div class="step ao d2"><div class="step-n"></div><h4>Check In</h4><p>Security scans tokens. Queue auto-assigned.</p></div><div class="step ao d3"><div class="step-n"></div><h4>Interview</h4><p>Recruiters update 13 stages with notes.</p></div></div></div></section>
-
-<section class="sec" id="integrations" style="text-align:center"><div class="c"><div class="sl ao" style="color:var(--vio)">63+ Integrations</div><h2 class="st ao d1" style="max-width:460px;margin:0 auto .5rem">Assessment + ATS + HR + <span style="color:var(--vio)">VMS India</span></h2>
-  <div style="font-size:.7rem;font-weight:700;color:var(--t3);margin:.85rem 0 .45rem" class="ao">ASSESSMENT (14)</div><div class="ig ao"><div class="ig-c"><div class="ig-d" style="background:#1ba94c"></div>HackerRank</div><div class="ig-c"><div class="ig-d" style="background:#f97316"></div>SPlan</div><div class="ig-c"><div class="ig-d" style="background:#4fc3f7"></div>Codility</div><div class="ig-c"><div class="ig-d" style="background:#ff6d00"></div>Mettl</div><div class="ig-c"><div class="ig-d" style="background:#0d9488"></div>TestGorilla</div><div class="ig-c"><div class="ig-d" style="background:#2196f3"></div>AMCAT</div></div>
-  <div style="font-size:.7rem;font-weight:700;color:var(--t3);margin:.85rem 0 .45rem" class="ao">ATS (20)</div><div class="ig ao"><div class="ig-c"><div class="ig-d" style="background:#43a047"></div>Greenhouse</div><div class="ig-c"><div class="ig-d" style="background:#00796b"></div>Lever</div><div class="ig-c"><div class="ig-d" style="background:#0057b8"></div>Workday</div><div class="ig-c"><div class="ig-d" style="background:#1e88e5"></div>Darwinbox</div><div class="ig-c"><div class="ig-d" style="background:#4667b1"></div>Naukri RMS</div><div class="ig-c"><div class="ig-d" style="background:#d32f2f"></div>Zoho</div></div>
-  <div style="font-size:.7rem;font-weight:700;color:var(--t3);margin:.85rem 0 .45rem" class="ao">HR + VMS INDIA (29)</div><div class="ig ao"><div class="ig-c"><div class="ig-d" style="background:#5c6bc0"></div>Teams</div><div class="ig-c"><div class="ig-d" style="background:#2196f3"></div>Zoom</div><div class="ig-c"><div class="ig-d" style="background:#25D366"></div>WhatsApp Biz</div><div class="ig-c"><div class="ig-d" style="background:#6c5ce7"></div>Veris</div><div class="ig-c"><div class="ig-d" style="background:#636e72"></div>MyGate</div><div class="ig-c"><div class="ig-d" style="background:#FFC312"></div>IDCube</div></div>
+<section class="hero"><div class="hero-bg"><div class="hero-orb a"></div><div class="hero-orb b"></div><div class="hero-orb c"></div><div class="hero-lines"></div></div>
+<div class="mx">
+  <div class="hero-chip rv"><span class="pulse"></span>HR SaaS v7 &middot; Claude AI &middot; Resume Scanner &middot; Smart Matching</div>
+  <h1 class="rv d1">Walk-in drives,<br><em>finally digitized.</em></h1>
+  <p class="hero-p rv d2">13 interview statuses. First-come-first-serve queue. Recruiter controls. Security check-in. Works without Wi-Fi.</p>
+  <div class="hero-acts rv d3"><a href="#cta" class="btn btn-ac">Start Free Trial &#8594;</a><a href="https://wa.me/919071250522?text=Hi%2C%20interested%20in%20OfflineHire!" target="_blank" class="btn btn-wa">WhatsApp Us</a><a href="tel:+919071250522" class="btn btn-gh">+91 9071250522</a></div>
+  <div class="hero-win rv d4"><div class="hw-bar"><div class="hw-d"></div><div class="hw-d"></div><div class="hw-d"></div><div class="hw-url">offlinehire.com/dashboard</div></div><div class="hw-body"><div class="hw-stats"><div class="hw-s"><small>Total</small><b style="color:var(--ac2)">384</b></div><div class="hw-s"><small>Pipeline</small><b style="color:var(--cy)">142</b></div><div class="hw-s"><small>Round 1</small><b style="color:var(--am)">42</b></div><div class="hw-s"><small>Selected</small><b style="color:var(--gr)">76</b></div></div><div class="hw-row"><span class="hw-q" style="color:var(--cy)">#1</span><span style="font-family:var(--m);color:var(--ac2)">TN-384</span><b style="color:var(--w)">Arun S.</b><span>SDE-1</span><span class="hw-pill" style="background:var(--amG);color:var(--am)">Round 1</span><span>09:02</span></div><div class="hw-row"><span class="hw-q" style="color:var(--cy)">#2</span><span style="font-family:var(--m);color:var(--ac2)">TN-383</span><b style="color:var(--w)">Meera J.</b><span>QA</span><span class="hw-pill" style="background:var(--rsG);color:var(--rs)">HR Round</span><span>09:05</span></div><div class="hw-row"><span class="hw-q" style="color:var(--cy)">#3</span><span style="font-family:var(--m);color:var(--ac2)">TN-382</span><b style="color:var(--w)">Vikram D.</b><span>DevOps</span><span class="hw-pill" style="background:var(--grG);color:var(--gr)">Selected</span><span>09:08</span></div></div></div>
 </div></section>
 
-<section class="sec" id="pricing" style="background:var(--bg1);text-align:center"><div class="c"><div class="sl ao" style="color:var(--grn)">Pricing</div><h2 class="st ao d1" style="max-width:460px;margin:0 auto .5rem">Start free. <span style="color:var(--grn)">Scale when ready.</span></h2><p class="sd ao d2" style="margin:0 auto 2rem">7-day trial. No credit card.</p><div class="pg" style="text-align:left">
-  <div class="pc ao"><h3>Starter</h3><div class="pc-p" style="color:var(--t0)">&#8377;2,999<span style="font-size:.7rem;color:var(--t3)">/mo</span></div><div class="pc-per">~$36/mo</div><div class="pc-f"><span class="ck">&#10003;</span>1 admin, 10 recruiters</div><div class="pc-f"><span class="ck">&#10003;</span>13 statuses + queue</div><div class="pc-f"><span class="ck">&#10003;</span>Offline + CSV export</div><a href="#cta" class="pc-bt sec2">Start Free Trial</a></div>
-  <div class="pc pop ao d1"><div class="pc-tag">Popular</div><h3>Growth</h3><div class="pc-p" style="color:var(--blue)">&#8377;9,999<span style="font-size:.7rem;color:var(--t3)">/mo</span></div><div class="pc-per">~$120/mo &#183; Unlimited</div><div class="pc-f"><span class="ck">&#10003;</span>5 admins, 25 recruiters</div><div class="pc-f"><span class="ck">&#10003;</span>Bulk upload + invite</div><div class="pc-f"><span class="ck">&#10003;</span>Recruiter controls</div><a href="#cta" class="pc-bt pri">Get Growth &#8212; 7 Days Free</a></div>
-  <div class="pc ao d2"><h3>Pro</h3><div class="pc-p" style="color:var(--vio)">&#8377;29,999<span style="font-size:.7rem;color:var(--t3)">/mo</span></div><div class="pc-per">~$360/mo &#183; 50 recruiters</div><div class="pc-f"><span class="ck">&#10003;</span>5 assessment APIs</div><div class="pc-f"><span class="ck">&#10003;</span>ATS + VMS sync</div><div class="pc-f"><span class="ck">&#10003;</span>Priority support</div><a href="#cta" class="pc-bt sec2">Get Pro</a></div>
-  <div class="pc ao d3"><h3>Enterprise</h3><div class="pc-p" style="color:var(--amb)">Custom</div><div class="pc-per">SSO &#183; White-label &#183; CSM</div><div class="pc-f"><span class="ck">&#10003;</span>Unlimited everything</div><div class="pc-f"><span class="ck">&#10003;</span>63+ integrations</div><div class="pc-f"><span class="ck">&#10003;</span>SLA + audit logs</div><a href="https://wa.me/919071250522?text=Hi%2C%20interested%20in%20OfflineHire%20Enterprise!" target="_blank" class="pc-bt sec2">Contact Sales</a></div>
-</div><p class="ao" style="font-size:.74rem;color:var(--t3);margin-top:1.1rem">Global: $499/mo Pro &#183; $1,999/mo Enterprise &#183; Annual: 17% off</p></div></section>
+<div class="proof"><div class="proof-in"><small>Trusted by teams at</small><div class="proof-l"><span>Optum</span><span>IBM</span><span>TCS</span><span>Infosys</span><span>Wipro</span></div></div></div>
 
-<section class="sec" style="text-align:center"><div class="c"><div class="sl ao" style="color:var(--amb)">What People Say</div><div class="tg" style="text-align:left;margin-top:1.2rem">
-  <div class="tc ao"><p class="qt">"13 statuses changed everything. We track Round 1, Round 2, HR &#8212; recruiters update directly."</p><div class="tc-w"><div class="tc-a" style="background:var(--blue)">RP</div><div><div class="tc-n">Rajesh P.</div><div class="tc-r">Sr. HR Manager</div></div></div></div>
-  <div class="tc ao d1"><p class="qt">"Queue system eliminated chaos. Candidates know their position. Security just scans and checks in."</p><div class="tc-w"><div class="tc-a" style="background:var(--grn)">AM</div><div><div class="tc-n">Anita M.</div><div class="tc-r">TA Lead</div></div></div></div>
-  <div class="tc ao d2"><p class="qt">"Bulk invite to 200 colleges. Candidates self-register. Recruiters add notes. Game changer."</p><div class="tc-w"><div class="tc-a" style="background:var(--vio)">SK</div><div><div class="tc-n">Suresh K.</div><div class="tc-r">Campus Coordinator</div></div></div></div>
+<section class="sec" id="features"><div class="mx"><div class="sec-c"><div class="sec-tag rv" style="color:var(--ac)"><span style="display:inline-block;width:24px;height:1px;background:var(--ac)"></span>v7 AI Features</div><h2 class="sec-title rv d1">Claude AI powers<br>every recruiter decision.</h2><p class="sec-desc rv d2">From check-in to offer letter &#8212; every step covered.</p></div>
+<div class="bento">
+  <div class="bc span2 rv"><div class="bc-glow" style="background:var(--ac)"></div><div class="bc-ico" style="background:var(--acG)">&#128202;</div><h3>13 Interview Statuses</h3><p>Full pipeline: Registered &#8594; Checked In &#8594; Screening &#8594; Round 1 &#8594; Round 2 &#8594; HR &#8594; Offer &#8594; Selected. Plus Hold, Reject, No-Show, Blacklist. Every change tracked with audit trail.</p></div>
+  <div class="bc span2 rv d1"><div class="bc-glow" style="background:var(--cy)"></div><div class="bc-ico" style="background:var(--cyG)">&#128290;</div><h3>First-Come-First-Serve Queue</h3><p>Auto queue #1, #2, #3 on security check-in. Visible to admin, recruiter, security, and candidates. No more "who arrived first" arguments.</p></div>
+  <div class="bc rv d2"><div class="bc-glow" style="background:var(--ac)"></div><div class="bc-ico" style="background:var(--acG)">&#128101;</div><h3>Recruiter Controls</h3><p>8 status buttons + notes per candidate. Own the pipeline.</p></div>
+  <div class="bc rv d3"><div class="bc-glow" style="background:var(--am)"></div><div class="bc-ico" style="background:var(--amG)">&#128737;</div><h3>Security Desk</h3><p>PIN login. 2 buttons: Check In + No Show. Nothing else.</p></div>
+  <div class="bc rv d4"><div class="bc-glow" style="background:var(--cy)"></div><div class="bc-ico" style="background:var(--cyG)">&#128241;</div><h3>Offline-First PWA</h3><p>AI Resume Scanner. AI Role Matcher. Interview Questions. Feedback Summarizer. Drive Insights Chatbot. Works without internet. IndexedDB. Install anywhere.</p></div>
+  <div class="bc rv d5"><div class="bc-glow" style="background:var(--rs)"></div><div class="bc-ico" style="background:var(--rsG)">&#128279;</div><h3>63+ Integrations</h3><p>Assessment, ATS, HR, VMS India. Full API config.</p></div>
+  <div class="bc rv d6"><div class="bc-glow" style="background:var(--ac)"></div><div class="bc-ico" style="background:rgba(96,165,250,.1)">&#128231;</div><h3>Bulk Invite</h3><p>Email + WhatsApp + 13 channels. One click.</p></div>
+  <div class="bc rv d7"><div class="bc-glow" style="background:var(--am)"></div><div class="bc-ico" style="background:rgba(249,115,22,.08)">&#128269;</div><h3>Track Status</h3><p>Queue + status via token. No login needed.</p></div>
 </div></div></section>
 
-<section class="sec" id="faq" style="background:var(--bg1);text-align:center"><div class="c"><div class="sl ao" style="color:var(--cyan)">FAQ</div><div class="fl" style="text-align:left;margin-top:1.2rem">
-  <div class="fq ao"><div class="fq-q" onclick="this.parentElement.classList.toggle('open')">What are the 13 interview statuses?<span class="ar">&#9660;</span></div><div class="fq-a">Registered, Checked In, Screening, In Progress, Round 1, Round 2, HR Round, Offer Waiting, Selected, On Hold, Rejected, No Show, Blacklisted.</div></div>
-  <div class="fq ao"><div class="fq-q" onclick="this.parentElement.classList.toggle('open')">How does the queue system work?<span class="ar">&#9660;</span></div><div class="fq-a">Security checks in a candidate and they get queue number #1, #2, #3 based on entry time. First come, first serve. Visible everywhere.</div></div>
-  <div class="fq ao"><div class="fq-q" onclick="this.parentElement.classList.toggle('open')">Can recruiters update candidate status?<span class="ar">&#9660;</span></div><div class="fq-a">Yes. 8 action buttons per candidate plus a notes field for interview feedback. Full accountability and status history.</div></div>
-  <div class="fq ao"><div class="fq-q" onclick="this.parentElement.classList.toggle('open')">What does security desk do?<span class="ar">&#9660;</span></div><div class="fq-a">Security logs in with PIN. Only 2 buttons: Check In and No Show. Recruiters handle interview status changes.</div></div>
-  <div class="fq ao"><div class="fq-q" onclick="this.parentElement.classList.toggle('open')">How much does it cost?<span class="ar">&#9660;</span></div><div class="fq-a">Starter &#8377;2,999/mo, Growth &#8377;9,999/mo, Pro &#8377;29,999/mo, Enterprise custom. Global: $499-$1,999/mo. Free 7-day trial.</div></div>
-  <div class="fq ao"><div class="fq-q" onclick="this.parentElement.classList.toggle('open')">Does it work offline?<span class="ar">&#9660;</span></div><div class="fq-a">Completely. All data in IndexedDB. Register, check in, update status &#8212; all without internet.</div></div>
+<section class="sec" style="background:var(--s1)"><div class="mx"><div class="sec-c"><div class="sec-tag rv" style="color:var(--cy)"><span style="display:inline-block;width:24px;height:1px;background:var(--cy)"></span>How It Works</div><h2 class="sec-title rv d1">Live in 3 minutes.</h2><p class="sec-desc rv d2">No IT team. No coding. No setup fees.</p></div>
+<div class="st-grid"><div class="st-card rv"><div class="st-n"></div><h4>Create Drive</h4><p>Org, date, venue, positions, slots, recruiters.</p></div><div class="st-card rv d1"><div class="st-n"></div><h4>Send Invites</h4><p>Email + 13 channels in one click.</p></div><div class="st-card rv d2"><div class="st-n"></div><h4>Check In</h4><p>Security scans. Queue + slot assigned. Documents checked.</p></div><div class="st-card rv d3"><div class="st-n"></div><h4>Interview</h4><p>Recruiters update 13 stages, rate candidates, AI queue prioritises.</p></div></div></div></section>
+
+<section class="sec" id="pricing" style="background:var(--s1)"><div class="mx"><div class="sec-c"><div class="sec-tag rv" style="color:var(--gr)"><span style="display:inline-block;width:24px;height:1px;background:var(--gr)"></span>Pricing</div><h2 class="sec-title rv d1">Start free. Scale when ready.</h2><p class="sec-desc rv d2">7-day trial. No credit card. Cancel anytime.</p></div>
+<div class="pg">
+  <div class="pc rv"><h3>Starter</h3><div class="pc-p" style="color:var(--t1)">&#8377;7,999<span style="font-size:.65rem;color:var(--t4)">/mo</span></div><div class="pc-per">$149/mo</div><div class="pc-f"><span class="ck">&#10003;</span>1 admin, 10 recruiters, 500 candidates</div><div class="pc-f"><span class="ck">&#10003;</span>13 statuses + queue</div><div class="pc-f"><span class="ck">&#10003;</span>Offline + CSV export</div><a href="#cta" class="pc-btn sec">Start Free</a></div>
+  <div class="pc pop rv d1"><div class="pc-tag">Most Popular</div><h3>Growth</h3><div class="pc-p" style="color:var(--ac2)">&#8377;19,999<span style="font-size:.65rem;color:var(--t4)">/mo</span></div><div class="pc-per">$349/mo &middot; Unlimited</div><div class="pc-f"><span class="ck">&#10003;</span>5 admins, 25 recruiters</div><div class="pc-f"><span class="ck">&#10003;</span>Bulk upload + invite</div><div class="pc-f"><span class="ck">&#10003;</span>Recruiter controls</div><a href="#cta" class="pc-btn pri">Get Growth &#8594;</a></div>
+  <div class="pc rv d2"><h3>Pro</h3><div class="pc-p" style="color:var(--rs)">&#8377;49,999<span style="font-size:.65rem;color:var(--t4)">/mo</span></div><div class="pc-per">$999/mo</div><div class="pc-f"><span class="ck">&#10003;</span>5 assessment APIs</div><div class="pc-f"><span class="ck">&#10003;</span>ATS + VMS sync</div><div class="pc-f"><span class="ck">&#10003;</span>Priority support</div><a href="#cta" class="pc-btn sec">Get Pro</a></div>
+  <div class="pc rv d3"><h3>Enterprise</h3><div class="pc-p" style="color:var(--am)">Custom</div><div class="pc-per">SSO &middot; White-label</div><div class="pc-f"><span class="ck">&#10003;</span>Unlimited everything</div><div class="pc-f"><span class="ck">&#10003;</span>63+ integrations</div><div class="pc-f"><span class="ck">&#10003;</span>SLA + audit logs</div><a href="https://wa.me/919071250522?text=Hi%2C%20interested%20in%20OfflineHire%20Enterprise!" target="_blank" class="pc-btn sec">Contact Sales</a></div>
+</div><p class="rv" style="text-align:center;font-size:.72rem;color:var(--t4);margin-top:1.3rem">Global: $999/mo Pro &middot; $2,999+/mo Enterprise &middot; Per-drive: &#8377;2,999/drive | Annual: 20% off</p></div></section>
+
+<section class="sec"><div class="mx"><div class="sec-c"><div class="sec-tag rv" style="color:var(--am)"><span style="display:inline-block;width:24px;height:1px;background:var(--am)"></span>Testimonials</div></div>
+<div class="tg"><div class="tc rv"><p class="tc-q">"13 statuses changed everything. Recruiters update directly. No more Excel chaos after drives."</p><div class="tc-w"><div class="tc-av" style="background:var(--ac)">RP</div><div><div class="tc-nm">Rajesh P.</div><div class="tc-rl">Sr. HR Manager</div></div></div></div><div class="tc rv d1"><p class="tc-q">"Queue system eliminated chaos. Candidates know their position. Security just scans and checks in."</p><div class="tc-w"><div class="tc-av" style="background:var(--cy)">AM</div><div><div class="tc-nm">Anita M.</div><div class="tc-rl">TA Lead, Staffing Agency</div></div></div></div><div class="tc rv d2"><p class="tc-q">"Bulk invite to 200 colleges. Candidates self-register. Saved us 3 hours per drive."</p><div class="tc-w"><div class="tc-av" style="background:var(--rs)">SK</div><div><div class="tc-nm">Suresh K.</div><div class="tc-rl">Campus Coordinator</div></div></div></div></div></div></section>
+
+<section class="sec" id="faq" style="background:var(--s1)"><div class="mx"><div class="sec-c"><div class="sec-tag rv" style="color:var(--cy)"><span style="display:inline-block;width:24px;height:1px;background:var(--cy)"></span>FAQ</div><h2 class="sec-title rv d1">Common Questions</h2></div>
+<div class="fq-list">
+  <div class="fq rv"><div class="fq-q" onclick="this.parentElement.classList.toggle('open')">What are the 13 interview statuses?<span class="ar">&#9660;</span></div><div class="fq-a">Registered, Checked In, Screening, In Progress, Round 1, Round 2, HR Round, Offer Waiting, Selected, On Hold, Rejected, No Show, Blacklisted.</div></div>
+  <div class="fq rv"><div class="fq-q" onclick="this.parentElement.classList.toggle('open')">How does the queue system work?<span class="ar">&#9660;</span></div><div class="fq-a">Security checks in a candidate &#8594; they get #1, #2, #3 based on entry time. First come, first serve. Visible everywhere.</div></div>
+  <div class="fq rv"><div class="fq-q" onclick="this.parentElement.classList.toggle('open')">Can recruiters update status?<span class="ar">&#9660;</span></div><div class="fq-a">Yes. 8 action buttons + notes field per candidate. Full audit trail with timestamps.</div></div>
+  <div class="fq rv"><div class="fq-q" onclick="this.parentElement.classList.toggle('open')">How much does it cost?<span class="ar">&#9660;</span></div><div class="fq-a">&#8377;7,999 to &#8377;49,999/mo. Per-drive: &#8377;2,999. Global: $149-$2,999+. 7-day free trial.</div></div>
+  <div class="fq rv"><div class="fq-q" onclick="this.parentElement.classList.toggle('open')">Does it work offline?<span class="ar">&#9660;</span></div><div class="fq-a">Completely. All data in IndexedDB. Auto-syncs when back online.</div></div>
 </div></div></section>
 
-<section class="cs" id="cta"><div class="c" style="position:relative;z-index:1">
-  <h2 class="st ao" style="margin-bottom:.5rem">Start Your 7-Day Free Trial</h2>
-  <p class="sd ao d1" style="margin:0 auto 1.5rem;text-align:center;max-width:450px">Full access. No credit card. Personal onboarding.</p>
-  <div class="lf ao d2" id="lf"><h3>Start Free Trial</h3><p class="ls">We will reach out within 24 hours.</p>
+<section class="cta-s" id="cta"><div class="mx">
+  <h2 class="sec-title rv" style="margin-bottom:.7rem">Start Your Free Trial</h2><p class="sec-desc rv d1" style="margin:0 auto 2rem;text-align:center;max-width:460px">Full access. No credit card. Personal onboarding.</p>
+  <div class="lf rv d2" id="lf"><h3>Get Started Free</h3><p class="lfs">We will reach out within 24 hours.</p>
     <form onsubmit="sub(event)" id="lfm" novalidate>
-      <div class="lr"><div class="lg"><label class="ll">Full Name *</label><input type="text" class="li" id="lN" placeholder="Your name"><div class="le" id="eN">Required</div></div><div class="lg"><label class="ll">Email *</label><input type="email" class="li" id="lE" placeholder="you&#64;company.com"><div class="le" id="eE">Valid email required</div></div></div>
-      <div class="lr"><div class="lg"><label class="ll">Phone *</label><input type="tel" class="li" id="lP" placeholder="+91 XXXXX XXXXX"><div class="le" id="eP">Valid phone required</div></div><div class="lg"><label class="ll">Company *</label><input type="text" class="li" id="lC" placeholder="Your organization"><div class="le" id="eC">Required</div></div></div>
-      <div class="lg"><label class="ll">Drives per year?</label><select class="lsel" id="lD"><option value="">Select...</option><option>1-5</option><option>6-15</option><option>16-50</option><option>50+</option></select></div>
-      <div class="lg"><label class="ll">Biggest challenge?</label><textarea class="lta" id="lCh" placeholder="e.g. No queue system, recruiters can't update status..."></textarea></div>
-      <button type="submit" class="lb" id="sBtn">Start My Free Trial</button>
-    </form><p class="ln">7-day free trial. No credit card. Cancel anytime.</p>
-  </div>
-  <div class="lok" id="lok"><div class="big">&#127881;</div><h4>Your trial is ready!</h4><p>We will reach out within 24 hours.</p><div class="lok-b"><a href="https://wa.me/919071250522?text=Hi%2C%20I%20signed%20up%20for%20OfflineHire!" target="_blank" class="btn btn-w">WhatsApp Us</a><a href="tel:+919071250522" class="btn btn-g">Call Now</a></div></div>
+      <div class="f2"><div class="fg"><label class="fl">Full Name *</label><input type="text" class="fi" id="lN" placeholder="Your name"><div class="fe" id="eN">Required</div></div><div class="fg"><label class="fl">Email *</label><input type="email" class="fi" id="lE" placeholder="you&#64;company.com"><div class="fe" id="eE">Valid email</div></div></div>
+      <div class="f2"><div class="fg"><label class="fl">Phone *</label><input type="tel" class="fi" id="lP" placeholder="+91 XXXXX XXXXX"><div class="fe" id="eP">Required</div></div><div class="fg"><label class="fl">Company *</label><input type="text" class="fi" id="lC" placeholder="Organization"><div class="fe" id="eC">Required</div></div></div>
+      <div class="fg"><label class="fl">Drives per year?</label><select class="fsel" id="lD"><option value="">Select...</option><option>1-5</option><option>6-15</option><option>16-50</option><option>50+</option></select></div>
+      <button type="submit" class="fsub" id="sBtn">Start My Free Trial &#8594;</button>
+    </form><p class="fnote">7-day trial &middot; No credit card &middot; Cancel anytime</p></div>
+  <div class="lok" id="lok"><div class="big">&#127881;</div><h4>You're in!</h4><p>We will reach out within 24 hours.</p><div class="lok-b"><a href="https://wa.me/919071250522?text=Hi%2C%20I%20signed%20up%20for%20OfflineHire!" target="_blank" class="btn btn-wa">WhatsApp Us</a><a href="tel:+919071250522" class="btn btn-gh">Call Now</a></div></div>
 </div></section>
 
-<div class="ft3"><div class="c"><div class="ft-in"><div class="ft-br"><div class="nv-b"><div class="nv-m">OH</div>OfflineHire</div><p>Walk-in drive management. Offline-first recruitment platform.</p></div><div class="ft-cs"><div class="ft-col"><h4>Product</h4><a href="#features">Features</a><a href="#integrations">Integrations</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div><div class="ft-col"><h4>Connect</h4><a href="https://wa.me/919071250522" target="_blank">WhatsApp</a><a href="tel:+919071250522">+91 9071250522</a><a href="mailto:offlinehire&#64;gmail.com">Email</a></div></div></div><div class="ft-bt"><span>&#169; 2026 OfflineHire. All rights reserved.</span><span>Made for recruitment teams</span></div></div></div>
+<div class="ft"><div class="mx"><div class="ft-g"><div class="ft-br"><div class="logo"><div class="logo-mark">OH</div>OfflineHire</div><p>The operating system for walk-in recruitment drives. v7 with Claude AI powering resume scanning, role matching, interview questions, feedback summarization, and live drive insights.</p></div><div class="ft-cs"><div class="ft-c"><h4>Product</h4><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div><div class="ft-c"><h4>Connect</h4><a href="https://wa.me/919071250522" target="_blank">WhatsApp</a><a href="tel:+919071250522">+91 9071250522</a><a href="mailto:offlinehire&#64;gmail.com">Email</a></div></div></div><div class="ft-bt"><span>&#169; 2026 OfflineHire</span><span>offlinehire.com</span></div></div></div>
 
-<div class="flt"><a href="tel:+919071250522" class="fb2 fc" title="Call"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></a><a href="https://wa.me/919071250522?text=Hi%2C%20interested%20in%20OfflineHire!" target="_blank" class="fb2 fw" title="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a></div>
+<div class="flt"><a href="tel:+919071250522" class="fb fb-cl" title="Call"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></a><a href="https://wa.me/919071250522?text=Hi%2C%20interested%20in%20OfflineHire!" target="_blank" class="fb fb-wa" title="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a></div>
 
-<div class="ao2" id="ao2" onclick="if(event.target===this)closeAdmin()"><div class="ab"><button class="ax" onclick="closeAdmin()">&#10005;</button><h2>Lead Management</h2><p style="font-size:.72rem;color:var(--t3)">Password protected</p><div id="al"><div class="ap"><input type="password" id="apw" placeholder="Admin password" onkeydown="if(event.key==='Enter')auth()"><button onclick="auth()">Unlock</button></div><p id="ae" style="color:var(--red);font-size:.72rem;display:none">Wrong password</p></div><div id="apn" style="display:none"><div id="ai" style="font-size:.8rem;color:var(--t2);margin-bottom:.4rem"></div><div style="overflow-x:auto"><table class="at"><thead><tr><th>#</th><th>Name</th><th>Email</th><th>Phone</th><th>Company</th><th>Drives</th><th>Challenge</th><th>Date</th></tr></thead><tbody id="atb"></tbody></table></div><div style="display:flex;gap:.4rem;flex-wrap:wrap"><button class="btn btn-b" onclick="dlX()" style="font-size:.76rem;padding:.42rem .8rem">Download CSV</button><button class="btn btn-g" onclick="clr()" style="font-size:.76rem;padding:.42rem .8rem;color:var(--red)">Clear All</button></div></div></div></div>
+<div class="md-bg" id="mdBg" onclick="if(event.target===this)closeA()"><div class="md-box"><button class="md-x" onclick="closeA()">&#10005;</button><h2>Lead Management</h2><p style="font-size:.72rem;color:var(--t4)">Password protected</p><div id="aL"><div class="ad-pw"><input type="password" id="aPw" placeholder="Password" onkeydown="if(event.key==='Enter')au()"><button onclick="au()">Unlock</button></div><p id="aE" style="color:var(--rd);font-size:.72rem;display:none">Wrong password</p></div><div id="aP" style="display:none"><div id="aI" style="font-size:.82rem;color:var(--t3);margin-bottom:.4rem"></div><div style="overflow-x:auto"><table class="ad-tbl"><thead><tr><th>#</th><th>Name</th><th>Email</th><th>Phone</th><th>Company</th><th>Date</th></tr></thead><tbody id="aT"></tbody></table></div><div style="display:flex;gap:.5rem"><button class="btn btn-ac" onclick="dl()" style="font-size:.78rem;padding:.48rem .9rem">Download CSV</button><button class="btn btn-gh" onclick="cl()" style="font-size:.78rem;padding:.48rem .9rem;color:var(--rd)">Clear All</button></div></div></div></div>
 
 <script>
-var obs=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('v');obs.unobserve(x.target)}})},{threshold:0.06,rootMargin:'0px 0px -12px 0px'});
-document.querySelectorAll('.ao').forEach(function(el){obs.observe(el)});
-setTimeout(function(){document.querySelectorAll('.ao:not(.v)').forEach(function(el){el.classList.add('v')})},1200);
-function sub(e){e.preventDefault();document.querySelectorAll('.li').forEach(function(f){f.classList.remove('err')});document.querySelectorAll('.le').forEach(function(f){f.style.display='none'});var n=document.getElementById('lN').value.trim(),em=document.getElementById('lE').value.trim(),ph=document.getElementById('lP').value.trim(),co=document.getElementById('lC').value.trim(),ok=true;if(!n){document.getElementById('lN').classList.add('err');document.getElementById('eN').style.display='block';ok=false}var at=String.fromCharCode(64);if(!em||em.indexOf(at)<1||em.indexOf('.')<3){document.getElementById('lE').classList.add('err');document.getElementById('eE').style.display='block';ok=false}if(!ph||ph.replace(/\D/g,'').length<7){document.getElementById('lP').classList.add('err');document.getElementById('eP').style.display='block';ok=false}if(!co){document.getElementById('lC').classList.add('err');document.getElementById('eC').style.display='block';ok=false}if(!ok){document.getElementById('sBtn').style.animation='shake .4s ease';setTimeout(function(){document.getElementById('sBtn').style.animation=''},400);return}var lead={name:n,email:em,phone:ph,company:co,drives:document.getElementById('lD').value,challenge:document.getElementById('lCh').value.trim(),ts:new Date().toISOString(),source:'offlinehire_v4'};var leads=JSON.parse(localStorage.getItem('oh_leads')||'[]');leads.push(lead);localStorage.setItem('oh_leads',JSON.stringify(leads));document.getElementById('lfm').style.display='none';document.getElementById('lf').querySelector('h3').style.display='none';document.getElementById('lf').querySelector('.ls').style.display='none';document.getElementById('lf').querySelector('.ln').style.display='none';document.getElementById('lok').style.display='block';window.open('https://wa.me/919071250522?text=New%20OfflineHire%20Lead!%0AName:%20'+encodeURIComponent(n)+'%0AEmail:%20'+encodeURIComponent(em)+'%0APhone:%20'+encodeURIComponent(ph)+'%0ACompany:%20'+encodeURIComponent(co),'_blank')}
-function openAdmin(){document.getElementById('ao2').classList.add('open')}
-function closeAdmin(){document.getElementById('ao2').classList.remove('open');document.getElementById('apn').style.display='none';document.getElementById('al').style.display='block';document.getElementById('apw').value='';document.getElementById('ae').style.display='none'}
-function auth(){if(document.getElementById('apw').value==='offlinehire2026'){document.getElementById('al').style.display='none';document.getElementById('apn').style.display='block';rL()}else{document.getElementById('ae').style.display='block';document.getElementById('apw').value=''}}
-function rL(){var leads=JSON.parse(localStorage.getItem('oh_leads')||'[]');document.getElementById('ai').innerHTML='<b>'+leads.length+'</b> leads captured';var tb=document.getElementById('atb');if(!leads.length){tb.innerHTML='<tr><td colspan="8" style="text-align:center;color:var(--t3);padding:1.2rem">No leads yet</td></tr>';return}tb.innerHTML=leads.map(function(l,i){return '<tr><td>'+(i+1)+'</td><td style="color:var(--t0);font-weight:600">'+esc(l.name)+'</td><td>'+esc(l.email)+'</td><td>'+esc(l.phone)+'</td><td>'+esc(l.company)+'</td><td>'+esc(l.drives||'-')+'</td><td style="max-width:110px;overflow:hidden;text-overflow:ellipsis">'+esc(l.challenge||'-')+'</td><td>'+new Date(l.ts).toLocaleDateString()+'</td></tr>'}).join('')}
+var ro=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('vis');ro.unobserve(x.target)}})},{threshold:0.04,rootMargin:'0px 0px -25px 0px'});document.querySelectorAll('.rv').forEach(function(el){ro.observe(el)});setTimeout(function(){document.querySelectorAll('.rv:not(.vis)').forEach(function(el){el.classList.add('vis')})},1300);
+function sub(e){e.preventDefault();document.querySelectorAll('.fi').forEach(function(f){f.classList.remove('err')});document.querySelectorAll('.fe').forEach(function(f){f.style.display='none'});var n=document.getElementById('lN').value.trim(),em=document.getElementById('lE').value.trim(),ph=document.getElementById('lP').value.trim(),co=document.getElementById('lC').value.trim(),ok=true;if(!n){document.getElementById('lN').classList.add('err');document.getElementById('eN').style.display='block';ok=false}var at=String.fromCharCode(64);if(!em||em.indexOf(at)<1||em.indexOf('.')<3){document.getElementById('lE').classList.add('err');document.getElementById('eE').style.display='block';ok=false}if(!ph||ph.replace(/\D/g,'').length<7){document.getElementById('lP').classList.add('err');document.getElementById('eP').style.display='block';ok=false}if(!co){document.getElementById('lC').classList.add('err');document.getElementById('eC').style.display='block';ok=false}if(!ok){document.getElementById('sBtn').style.animation='shake .4s';setTimeout(function(){document.getElementById('sBtn').style.animation=''},400);return}var ld={name:n,email:em,phone:ph,company:co,drives:document.getElementById('lD').value,ts:new Date().toISOString()};var ls=JSON.parse(localStorage.getItem('oh_leads')||'[]');ls.push(ld);localStorage.setItem('oh_leads',JSON.stringify(ls));document.getElementById('lfm').style.display='none';document.getElementById('lf').querySelector('h3').style.display='none';document.getElementById('lf').querySelector('.lfs').style.display='none';document.getElementById('lf').querySelector('.fnote').style.display='none';document.getElementById('lok').style.display='block';window.open('https://wa.me/919071250522?text=New%20OfflineHire%20Lead!%0A'+encodeURIComponent(n)+'%0A'+encodeURIComponent(em)+'%0A'+encodeURIComponent(ph)+'%0A'+encodeURIComponent(co),'_blank')}
+function openA(){document.getElementById('mdBg').classList.add('open')}
+function closeA(){document.getElementById('mdBg').classList.remove('open');document.getElementById('aP').style.display='none';document.getElementById('aL').style.display='block';document.getElementById('aPw').value='';document.getElementById('aE').style.display='none'}
+function au(){if(document.getElementById('aPw').value==='offlinehire2026'){document.getElementById('aL').style.display='none';document.getElementById('aP').style.display='block';rL()}else{document.getElementById('aE').style.display='block';document.getElementById('aPw').value=''}}
+function rL(){var ls=JSON.parse(localStorage.getItem('oh_leads')||'[]');document.getElementById('aI').innerHTML='<b>'+ls.length+'</b> leads';var tb=document.getElementById('aT');if(!ls.length){tb.innerHTML='<tr><td colspan="6" style="text-align:center;color:var(--t4);padding:1.2rem">No leads yet</td></tr>';return}tb.innerHTML=ls.map(function(l,i){return '<tr><td>'+(i+1)+'</td><td style="color:var(--w);font-weight:600">'+esc(l.name)+'</td><td>'+esc(l.email)+'</td><td>'+esc(l.phone)+'</td><td>'+esc(l.company)+'</td><td>'+new Date(l.ts).toLocaleDateString()+'</td></tr>'}).join('')}
 function esc(s){var d=document.createElement('div');d.textContent=s||'';return d.innerHTML}
-function dlX(){var leads=JSON.parse(localStorage.getItem('oh_leads')||'[]');if(!leads.length)return alert('No leads');var h=['#','Name','Email','Phone','Company','Drives/Year','Challenge','Date','Source'];var rows=leads.map(function(l,i){return[i+1,l.name,l.email,l.phone,l.company,l.drives||'',l.challenge||'',new Date(l.ts).toLocaleString(),l.source||'']});var csv='\uFEFF'+[h].concat(rows).map(function(r){return r.map(function(v){return '"'+String(v||'').replace(/"/g,'""')+'"'}).join(',')}).join('\n');var b=new Blob([csv],{type:'text/csv;charset=utf-8;'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download='OfflineHire_Leads_'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u)}
-function clr(){if(!confirm('Delete ALL leads?'))return;localStorage.removeItem('oh_leads');rL()}
+function dl(){var ls=JSON.parse(localStorage.getItem('oh_leads')||'[]');if(!ls.length)return alert('No leads');var h=['#','Name','Email','Phone','Company','Drives','Date'];var rw=ls.map(function(l,i){return[i+1,l.name,l.email,l.phone,l.company,l.drives||'',new Date(l.ts).toLocaleString()]});var csv='\uFEFF'+[h].concat(rw).map(function(r){return r.map(function(v){return '"'+String(v||'').replace(/"/g,'""')+'"'}).join(',')}).join('\n');var b=new Blob([csv],{type:'text/csv;charset=utf-8;'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download='OfflineHire_Leads_'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u)}
+function cl(){if(!confirm('Delete ALL leads?'))return;localStorage.removeItem('oh_leads');rL()}
+</script>
+</body>
+</html>  <div class="bento">
+    <div class="bc span2 rv"><div class="bc-glow" style="background:var(--ac)"></div><div class="bc-ico" style="background:var(--acG)">✨</div><h3>AI Resume Scanner</h3><p>Paste resume text — AI extracts name, skills, experience, education. Auto-fill registration form in 3 seconds. No more manual typing.</p></div>
+    <div class="bc span2 rv d1"><div class="bc-glow" style="background:var(--cy)"></div><div class="bc-ico" style="background:var(--cyG)">🎯</div><h3>AI Role Matcher</h3><p>Candidate profile → AI scores fitment % for each drive position. Auto-recommends best role. Prevents wrong-role assignments.</p></div>
+    <div class="bc rv d2"><div class="bc-glow" style="background:var(--vio)"></div><div class="bc-ico" style="background:var(--vioG)">❓</div><h3>AI Question Generator</h3><p>Round + candidate skills → 6 tailored interview questions. Screening = general. R1 = technical. HR = behavioural. Copy all.</p></div>
+    <div class="bc rv d3"><div class="bc-glow" style="background:var(--am)"></div><div class="bc-ico" style="background:var(--amG)">📝</div><h3>AI Feedback Summarizer</h3><p>Raw recruiter notes → professional structured feedback. Sentiment analysis. Save to candidate record instantly.</p></div>
+    <div class="bc rv d4"><div class="bc-glow" style="background:var(--gr)"></div><div class="bc-ico" style="background:var(--grG)">💬</div><h3>AI Drive Insights</h3><p>Ask in plain English: "How many Java devs waiting?" AI reads live data and answers. No dashboard hunting.</p></div>
+    <div class="bc rv d5"><div class="bc-glow" style="background:var(--rs)"></div><div class="bc-ico" style="background:var(--rsG)">📋</div><h3>AI Rejection Reason</h3><p>Generate professional rejection feedback. Empathetic message + improvement tips for candidate. Reduces post-drive calls.</p></div>
+    <div class="bc rv d6"><div class="bc-glow" style="background:var(--blue)"></div><div class="bc-ico" style="background:rgba(96,165,250,.1)">🔥</div><h3>v6 Excellence</h3><p>Slot Manager + Doc Vault + Offer Letters + AI Queue + Analytics + 13 Statuses + Dropout Monitor + No-Show AI.</p></div>
+    <div class="bc rv d7"><div class="bc-glow" style="background:var(--teal)"></div><div class="bc-ico" style="background:rgba(45,212,191,.08)">⚡</div><h3>Offline-First PWA</h3><p>Works without internet. IndexedDB. Install on any device. 63+ integrations. Zero backend needed.</p></div>
+  </div>PE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OfflineHire &#8212; Walk-in Drives, Finally Digitized</title>
+<meta name="description" content="The operating system for walk-in recruitment drives. v7 with Claude AI powering resume scanning, role matching, interview questions, feedback summarization, and live drive insights. 13 statuses, queue tracking, offline-first.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Cabinet+Grotesk:wght@400;500;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+:root{
+--bg:#04060c;--s1:#080d18;--s2:#0d1420;--s3:#131c2d;--bd:rgba(255,255,255,.06);--bd2:rgba(255,255,255,.1);
+--w:#f0f4ff;--t1:#c4cee0;--t2:#8899b4;--t3:#5a6b84;--t4:#3d4e66;
+--ac:#636cff;--ac2:#818aff;--acG:rgba(99,108,255,.12);--acS:rgba(99,108,255,.25);
+--cy:#00e5c8;--cyG:rgba(0,229,200,.1);--gr:#2dcc70;--grG:rgba(45,204,112,.1);
+--am:#ffbe2e;--amG:rgba(255,190,46,.08);--rs:#ff6b8a;--rsG:rgba(255,107,138,.08);
+--rd:#ff4757;
+--h:'Cabinet Grotesk','Space Grotesk',system-ui,sans-serif;
+--b:'Instrument Sans','Space Grotesk',system-ui,sans-serif;
+--m:'IBM Plex Mono',monospace
+}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--b);background:var(--bg);color:var(--t1);line-height:1.72;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}::selection{background:var(--acS);color:#fff}
+
+/* GRAIN */
+body::after{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.rv{opacity:0;transform:translateY(32px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}.rv.vis{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}.rv.d4{transition-delay:.4s}.rv.d5{transition-delay:.5s}.rv.d6{transition-delay:.6s}.rv.d7{transition-delay:.7s}
+.mx{max-width:1180px;margin:0 auto;padding:0 2rem}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;padding:.7rem 0}
+nav::before{content:'';position:absolute;inset:0;background:rgba(4,6,12,.65);backdrop-filter:blur(24px) saturate(1.4);border-bottom:1px solid var(--bd)}
+nav .mx{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.logo{display:flex;align-items:center;gap:.65rem;font-family:var(--h);font-weight:800;font-size:1.15rem;letter-spacing:-.03em;color:var(--w)}
+.logo-mark{width:36px;height:36px;background:linear-gradient(135deg,var(--ac),#00e5c8);border-radius:11px;display:grid;place-items:center;font-size:.6rem;font-weight:800;color:#000;letter-spacing:0}
+.nl{display:flex;align-items:center;gap:1.8rem}.nl a{font-size:.82rem;color:var(--t3);font-weight:500;transition:color .25s;letter-spacing:-.01em}.nl a:hover{color:var(--w)}
+.nl-cta{padding:.48rem 1.15rem;background:var(--ac);color:#000!important;border-radius:9px;font-weight:600;font-size:.8rem;transition:all .25s;box-shadow:0 2px 12px var(--acS)}.nl-cta:hover{background:var(--ac2);transform:translateY(-1px)}
+.ham{display:none;background:none;border:none;color:var(--t2);cursor:pointer}
+@media(max-width:768px){.nl{display:none;position:absolute;top:calc(100% + 1px);left:0;right:0;background:rgba(8,13,24,.97);backdrop-filter:blur(20px);flex-direction:column;padding:1.2rem;gap:.85rem;border-bottom:1px solid var(--bd)}.nl.open{display:flex}.ham{display:block}}
+
+/* HERO */
+.hero{padding:9rem 0 5.5rem;position:relative;overflow:hidden;min-height:100vh;display:flex;align-items:center}
+.hero-bg{position:absolute;inset:0}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:.6;animation:orb 18s ease-in-out infinite alternate}
+.hero-orb.a{width:600px;height:600px;background:rgba(99,108,255,.1);top:-180px;left:-120px}
+.hero-orb.b{width:450px;height:450px;background:rgba(0,229,200,.07);bottom:-100px;right:-80px;animation-delay:-9s}
+.hero-orb.c{width:350px;height:350px;background:rgba(255,107,138,.05);top:30%;right:15%;animation-delay:-5s}
+@keyframes orb{0%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,30px) scale(1.15)}100%{transform:translate(-20px,15px) scale(.95)}}
+.hero-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(99,108,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(99,108,255,.02) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 55% 50% at 50% 35%,#000 20%,transparent)}
+.hero .mx{position:relative;z-index:2;text-align:center;max-width:840px}
+.hero-chip{display:inline-flex;align-items:center;gap:.5rem;padding:.35rem 1rem;background:rgba(99,108,255,.08);border:1px solid rgba(99,108,255,.15);border-radius:24px;font-size:.72rem;font-weight:600;color:var(--ac2);margin-bottom:2rem;font-family:var(--m);letter-spacing:.02em}
+.hero-chip .pulse{width:7px;height:7px;background:var(--ac);border-radius:50%;box-shadow:0 0 8px var(--ac);animation:blink 2.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-family:var(--h);font-size:clamp(2.8rem,7vw,5rem);font-weight:900;letter-spacing:-.06em;line-height:.98;margin-bottom:1.5rem;color:var(--w)}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--ac) 0%,#00e5c8 50%,var(--ac) 100%);background-size:200% 200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 4s ease infinite}
+@keyframes shimmer{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.hero-p{font-size:1.18rem;color:var(--t2);max-width:560px;margin:0 auto 2.2rem;line-height:1.75;font-weight:400}
+.hero-acts{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-bottom:3.5rem}
+.btn{display:inline-flex;align-items:center;gap:.45rem;padding:.75rem 1.65rem;border-radius:11px;font-size:.9rem;font-weight:600;border:none;cursor:pointer;transition:all .3s cubic-bezier(.16,1,.3,1);font-family:var(--b);letter-spacing:-.01em}
+.btn:active{transform:scale(.96)}
+.btn-ac{background:var(--ac);color:#000;box-shadow:0 4px 24px var(--acS)}.btn-ac:hover{background:var(--ac2);transform:translateY(-2px);box-shadow:0 8px 32px var(--acS)}
+.btn-wa{background:rgba(37,211,102,.12);color:#25D366;border:1px solid rgba(37,211,102,.2)}.btn-wa:hover{background:rgba(37,211,102,.2);transform:translateY(-2px)}
+.btn-gh{background:rgba(255,255,255,.04);color:var(--t1);border:1px solid var(--bd)}.btn-gh:hover{background:rgba(255,255,255,.07);border-color:var(--bd2)}
+
+/* HERO WINDOW */
+.hero-win{max-width:940px;margin:0 auto;border-radius:18px;overflow:hidden;border:1px solid var(--bd2);background:rgba(8,13,24,.6);backdrop-filter:blur(12px);box-shadow:0 50px 120px rgba(0,0,0,.6),0 0 1px rgba(255,255,255,.05),inset 0 1px 0 rgba(255,255,255,.04)}
+.hw-bar{display:flex;align-items:center;gap:5px;padding:.55rem .85rem;background:rgba(4,6,12,.6);border-bottom:1px solid var(--bd)}
+.hw-d{width:9px;height:9px;border-radius:50%}.hw-d:nth-child(1){background:#ff5f57}.hw-d:nth-child(2){background:#febc2e}.hw-d:nth-child(3){background:#28c840}
+.hw-url{margin-left:.7rem;padding:.18rem .6rem;background:rgba(255,255,255,.04);border-radius:6px;font-size:.6rem;color:var(--t4);font-family:var(--m)}
+.hw-body{padding:1.1rem}
+.hw-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem;margin-bottom:.7rem}
+.hw-s{background:rgba(255,255,255,.025);border:1px solid var(--bd);border-radius:10px;padding:.55rem .6rem}
+.hw-s small{display:block;font-size:.42rem;color:var(--t4);text-transform:uppercase;font-weight:600;letter-spacing:.08em;margin-bottom:.2rem}.hw-s b{font-size:.88rem;font-family:var(--m);font-weight:600}
+.hw-row{display:flex;align-items:center;justify-content:space-between;padding:.32rem .45rem;border-bottom:1px solid var(--bd);font-size:.56rem;color:var(--t2)}.hw-row:last-child{border:none}
+.hw-pill{padding:2px 7px;border-radius:6px;font-size:.44rem;font-weight:600}.hw-q{font-family:var(--m);font-weight:600}
+
+/* PROOF */
+.proof{padding:2rem 0;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);background:rgba(8,13,24,.5)}
+.proof-in{display:flex;align-items:center;justify-content:center;gap:3rem;flex-wrap:wrap}
+.proof small{font-size:.6rem;text-transform:uppercase;letter-spacing:.18em;color:var(--t4);font-weight:600;font-family:var(--m)}
+.proof-l{display:flex;gap:2.2rem;opacity:.3}.proof-l span{font-size:1.05rem;font-weight:700;color:var(--t2);font-family:var(--h);letter-spacing:-.02em}
+
+/* SECTION */
+.sec{padding:6rem 0;position:relative}
+.sec-tag{font-size:.7rem;font-family:var(--m);text-transform:uppercase;letter-spacing:.18em;font-weight:600;margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem}
+.sec-tag::before{content:'';width:24px;height:1px}
+.sec-title{font-family:var(--h);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;letter-spacing:-.05em;line-height:1.05;margin-bottom:.7rem;color:var(--w)}
+.sec-desc{font-size:1.05rem;color:var(--t3);max-width:520px;margin-bottom:3rem;line-height:1.75}
+.sec-c{text-align:center}.sec-c .sec-desc{margin-left:auto;margin-right:auto}
+
+/* BENTO */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:.65rem}
+.bc{background:rgba(255,255,255,.02);border:1px solid var(--bd);border-radius:16px;padding:1.5rem;position:relative;overflow:hidden;transition:all .35s cubic-bezier(.16,1,.3,1)}
+.bc:hover{background:rgba(255,255,255,.035);border-color:var(--bd2);transform:translateY(-4px)}
+.bc-glow{position:absolute;top:-30px;right:-30px;width:100px;height:100px;border-radius:50%;filter:blur(40px);opacity:0;transition:opacity .4s}.bc:hover .bc-glow{opacity:1}
+.bc-ico{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:1.2rem;margin-bottom:1rem;position:relative;z-index:1}
+.bc h3{font-family:var(--h);font-size:.98rem;font-weight:700;margin-bottom:.4rem;color:var(--w);letter-spacing:-.02em;position:relative;z-index:1}
+.bc p{font-size:.8rem;color:var(--t3);line-height:1.6;position:relative;z-index:1}
+.bc.span2{grid-column:span 2}
+@media(max-width:900px){.bento{grid-template-columns:repeat(2,1fr)}.bc.span2{grid-column:span 1}}
+@media(max-width:550px){.bento{grid-template-columns:1fr}}
+
+/* STEPS */
+.st-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;counter-reset:s}
+.st-card{text-align:center;padding:1.5rem 1rem;background:rgba(255,255,255,.015);border:1px solid var(--bd);border-radius:16px;transition:all .3s}.st-card:hover{background:rgba(255,255,255,.03);transform:translateY(-3px)}
+.st-n{counter-increment:s;display:grid;place-items:center;width:48px;height:48px;margin:0 auto 1rem;border-radius:50%;background:var(--acG);border:1px solid rgba(99,108,255,.2);font-family:var(--m);font-size:1rem;font-weight:600;color:var(--ac2)}.st-n::after{content:counter(s)}
+.st-card h4{font-family:var(--h);font-size:.95rem;font-weight:700;margin-bottom:.3rem;color:var(--w);letter-spacing:-.02em}.st-card p{font-size:.78rem;color:var(--t3);line-height:1.55}
+@media(max-width:700px){.st-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* INTEGRATIONS */
+.ig{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.ig-c{display:flex;align-items:center;gap:.4rem;padding:.42rem .9rem;background:rgba(255,255,255,.025);border:1px solid var(--bd);border-radius:10px;font-size:.78rem;font-weight:500;color:var(--t2);transition:all .25s}.ig-c:hover{background:rgba(255,255,255,.05);border-color:var(--bd2);transform:translateY(-1px)}
+.ig-d{width:8px;height:8px;border-radius:3px}
+.ig-label{font-size:.68rem;font-weight:600;color:var(--t4);text-transform:uppercase;letter-spacing:.16em;margin:.9rem 0 .6rem;font-family:var(--m)}
+
+/* PRICING */
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem}
+.pc{background:rgba(255,255,255,.02);border:1px solid var(--bd);border-radius:18px;padding:1.7rem 1.4rem;position:relative;transition:all .35s}
+.pc:hover{transform:translateY(-4px);background:rgba(255,255,255,.035)}
+.pc.pop{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac),0 12px 40px rgba(99,108,255,.12)}
+.pc-tag{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--ac);color:#000;font-size:.58rem;font-weight:700;padding:.25rem .85rem;border-radius:12px;text-transform:uppercase;font-family:var(--m);letter-spacing:.03em}
+.pc h3{font-family:var(--h);font-size:1.05rem;font-weight:700;margin-bottom:.5rem;color:var(--w);letter-spacing:-.02em}
+.pc-p{font-family:var(--m);font-size:2.3rem;font-weight:600;letter-spacing:-.04em;margin-bottom:.1rem}
+.pc-per{font-size:.72rem;color:var(--t4);margin-bottom:1.3rem}
+.pc-f{font-size:.8rem;color:var(--t3);padding:.24rem 0;display:flex;gap:.4rem}.pc-f .ck{color:var(--cy);font-weight:600}
+.pc-btn{display:block;width:100%;padding:.7rem;border:none;border-radius:11px;font-family:var(--b);font-size:.85rem;font-weight:600;cursor:pointer;margin-top:1.3rem;text-align:center;transition:all .25s;text-decoration:none;letter-spacing:-.01em}
+.pc-btn.pri{background:var(--ac);color:#000}.pc-btn.pri:hover{background:var(--ac2)}
+.pc-btn.sec{background:rgba(255,255,255,.04);color:var(--t1);border:1px solid var(--bd)}.pc-btn.sec:hover{background:rgba(255,255,255,.07)}
+@media(max-width:900px){.pg{grid-template-columns:repeat(2,1fr)}}@media(max-width:550px){.pg{grid-template-columns:1fr}}
+
+/* TESTIMONIALS */
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+.tc{background:rgba(255,255,255,.02);border:1px solid var(--bd);border-radius:16px;padding:1.5rem;transition:all .3s}.tc:hover{background:rgba(255,255,255,.035);transform:translateY(-2px)}
+.tc-q{font-size:.9rem;color:var(--t1);line-height:1.7;margin-bottom:1rem;font-style:italic}
+.tc-w{display:flex;align-items:center;gap:.55rem}.tc-av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:.62rem;font-weight:700;color:#000}
+.tc-nm{font-size:.82rem;font-weight:700;color:var(--w);font-family:var(--h)}.tc-rl{font-size:.62rem;color:var(--t4)}
+@media(max-width:700px){.tg{grid-template-columns:1fr}}
+
+/* FAQ */
+.fq-list{max-width:700px;margin:0 auto}
+.fq{border-bottom:1px solid var(--bd);padding:1.15rem 0}
+.fq-q{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:var(--h);font-size:.98rem;font-weight:700;cursor:pointer;color:var(--w);user-select:none;letter-spacing:-.02em}.fq-q:hover{color:var(--ac2)}
+.fq-q .ar{transition:transform .3s;font-size:.55rem;color:var(--t4);flex-shrink:0}.fq.open .fq-q .ar{transform:rotate(180deg)}
+.fq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s ease;font-size:.86rem;color:var(--t3);line-height:1.75}.fq.open .fq-a{max-height:300px;padding-top:.7rem}
+
+/* CTA */
+.cta-s{padding:6rem 0;text-align:center;position:relative;overflow:hidden}
+.cta-s::before{content:'';position:absolute;top:50%;left:50%;width:500px;height:400px;background:radial-gradient(ellipse,rgba(99,108,255,.06),transparent);transform:translate(-50%,-50%);pointer-events:none}
+.lf{max-width:500px;margin:0 auto;background:rgba(255,255,255,.02);border:1px solid var(--bd);border-radius:20px;padding:2.2rem;text-align:left;position:relative;z-index:1;backdrop-filter:blur(8px)}
+.lf h3{font-family:var(--h);font-size:1.25rem;font-weight:900;text-align:center;margin-bottom:.35rem;letter-spacing:-.03em;color:var(--w)}
+.lf .lfs{font-size:.82rem;color:var(--t3);text-align:center;margin-bottom:1.4rem}
+.fg{margin-bottom:.85rem}.fl{display:block;font-size:.72rem;font-weight:600;color:var(--t3);margin-bottom:.28rem;letter-spacing:.01em}
+.fi,.fsel,.fta{width:100%;padding:.62rem .85rem;background:rgba(255,255,255,.03);border:1px solid var(--bd);border-radius:10px;color:var(--w);font-family:var(--b);font-size:.86rem;outline:none;transition:all .3s}
+.fi:focus,.fsel:focus,.fta:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(99,108,255,.1)}
+.fi::placeholder,.fta::placeholder{color:var(--t4)}.fi.err{border-color:var(--rd);box-shadow:0 0 0 3px rgba(255,71,87,.1)}
+.fe{font-size:.62rem;color:var(--rd);margin-top:.18rem;display:none}
+.fsel{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235a6b84' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .65rem center;padding-right:1.8rem}
+.fta{resize:vertical;min-height:50px}.f2{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}@media(max-width:500px){.f2{grid-template-columns:1fr}}
+.fsub{width:100%;padding:.78rem;border:none;border-radius:11px;background:var(--ac);color:#000;font-family:var(--b);font-size:.92rem;font-weight:700;cursor:pointer;margin-top:.35rem;transition:all .3s;letter-spacing:-.01em}.fsub:hover{background:var(--ac2);box-shadow:0 4px 24px var(--acS)}
+.fnote{text-align:center;font-size:.6rem;color:var(--t4);margin-top:.65rem}
+.lok{display:none;text-align:center;padding:1.5rem}.lok .big{font-size:2.2rem;margin-bottom:.7rem}.lok h4{font-family:var(--h);font-size:1.1rem;font-weight:900;margin-bottom:.3rem;color:var(--w)}.lok p{font-size:.85rem;color:var(--t3);margin-bottom:.85rem}.lok-b{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap}
+
+/* FOOTER */
+.ft{padding:3rem 0 1.5rem;border-top:1px solid var(--bd);background:var(--s1)}
+.ft-g{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2.5rem}
+.ft-br p{font-size:.78rem;color:var(--t4);margin-top:.55rem;max-width:260px;line-height:1.6}
+.ft-cs{display:flex;gap:3.5rem}.ft-c h4{font-size:.56rem;text-transform:uppercase;letter-spacing:.14em;color:var(--t4);font-weight:600;margin-bottom:.65rem;font-family:var(--m)}.ft-c a{display:block;font-size:.82rem;color:var(--t3);padding:.18rem 0;transition:color .2s}.ft-c a:hover{color:var(--w)}
+.ft-bt{margin-top:1.8rem;padding-top:1.1rem;border-top:1px solid var(--bd);display:flex;justify-content:space-between;font-size:.6rem;color:var(--t4);flex-wrap:wrap;gap:.3rem}
+
+/* FLOAT */
+.flt{position:fixed;bottom:1.3rem;right:1.3rem;z-index:99;display:flex;flex-direction:column;gap:.55rem}
+.fb{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;border:none;cursor:pointer;transition:all .3s;box-shadow:0 4px 20px rgba(0,0,0,.4)}.fb:hover{transform:scale(1.12)}
+.fb-wa{background:#25D366}.fb-wa svg{width:27px;height:27px;fill:#fff}
+.fb-cl{background:var(--ac);box-shadow:0 4px 20px var(--acS)}.fb-cl svg{width:22px;height:22px;fill:none;stroke:#000;stroke-width:2}
+
+/* MODAL */
+.md-bg{position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(8px);z-index:9999;display:none;place-items:center}.md-bg.open{display:grid}
+.md-box{background:var(--s1);border:1px solid var(--bd);border-radius:18px;width:94%;max-width:700px;max-height:85vh;overflow-y:auto;padding:2.2rem;position:relative}.md-box h2{font-family:var(--h);font-size:1.15rem;font-weight:800}
+.md-x{position:absolute;top:.9rem;right:.9rem;background:none;border:none;color:var(--t4);font-size:1.2rem;cursor:pointer}
+.ad-pw{display:flex;gap:.5rem;margin:.9rem 0}.ad-pw input{flex:1;padding:.55rem .75rem;background:rgba(255,255,255,.03);border:1px solid var(--bd);border-radius:9px;color:var(--w);font-family:var(--b);font-size:.85rem;outline:none}.ad-pw button{padding:.55rem 1rem;background:var(--ac);color:#000;border:none;border-radius:9px;font-family:var(--b);font-weight:700;cursor:pointer;font-size:.82rem}
+.ad-tbl{width:100%;border-collapse:collapse;font-size:.72rem;margin:.75rem 0}.ad-tbl th{text-align:left;padding:.42rem;font-size:.55rem;text-transform:uppercase;color:var(--t4);border-bottom:1px solid var(--bd);font-weight:600;letter-spacing:.04em}.ad-tbl td{padding:.42rem;border-bottom:1px solid var(--bd);color:var(--t2);white-space:nowrap}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+</style>
+</head>
+<body>
+<nav><div class="mx"><div class="logo"><div class="logo-mark">OH</div>OfflineHire</div><button class="ham" onclick="document.getElementById('NL').classList.toggle('open')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button><div class="nl" id="NL"><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#cta" class="nl-cta">Start Free Trial</a><a href="javascript:void(0)" onclick="openA()" style="font-size:.58rem;color:var(--t4)">Admin</a></div></div></nav>
+
+<section class="hero"><div class="hero-bg"><div class="hero-orb a"></div><div class="hero-orb b"></div><div class="hero-orb c"></div><div class="hero-lines"></div></div>
+<div class="mx">
+  <div class="hero-chip rv"><span class="pulse"></span>HR SaaS v7 &middot; Claude AI &middot; Resume Scanner &middot; Smart Matching</div>
+  <h1 class="rv d1">Walk-in drives,<br><em>finally digitized.</em></h1>
+  <p class="hero-p rv d2">13 interview statuses. First-come-first-serve queue. Recruiter controls. Security check-in. Works without Wi-Fi.</p>
+  <div class="hero-acts rv d3"><a href="#cta" class="btn btn-ac">Start Free Trial &#8594;</a><a href="https://wa.me/919071250522?text=Hi%2C%20interested%20in%20OfflineHire!" target="_blank" class="btn btn-wa">WhatsApp Us</a><a href="tel:+919071250522" class="btn btn-gh">+91 9071250522</a></div>
+  <div class="hero-win rv d4"><div class="hw-bar"><div class="hw-d"></div><div class="hw-d"></div><div class="hw-d"></div><div class="hw-url">offlinehire.com/dashboard</div></div><div class="hw-body"><div class="hw-stats"><div class="hw-s"><small>Total</small><b style="color:var(--ac2)">384</b></div><div class="hw-s"><small>Pipeline</small><b style="color:var(--cy)">142</b></div><div class="hw-s"><small>Round 1</small><b style="color:var(--am)">42</b></div><div class="hw-s"><small>Selected</small><b style="color:var(--gr)">76</b></div></div><div class="hw-row"><span class="hw-q" style="color:var(--cy)">#1</span><span style="font-family:var(--m);color:var(--ac2)">TN-384</span><b style="color:var(--w)">Arun S.</b><span>SDE-1</span><span class="hw-pill" style="background:var(--amG);color:var(--am)">Round 1</span><span>09:02</span></div><div class="hw-row"><span class="hw-q" style="color:var(--cy)">#2</span><span style="font-family:var(--m);color:var(--ac2)">TN-383</span><b style="color:var(--w)">Meera J.</b><span>QA</span><span class="hw-pill" style="background:var(--rsG);color:var(--rs)">HR Round</span><span>09:05</span></div><div class="hw-row"><span class="hw-q" style="color:var(--cy)">#3</span><span style="font-family:var(--m);color:var(--ac2)">TN-382</span><b style="color:var(--w)">Vikram D.</b><span>DevOps</span><span class="hw-pill" style="background:var(--grG);color:var(--gr)">Selected</span><span>09:08</span></div></div></div>
+</div></section>
+
+<div class="proof"><div class="proof-in"><small>Trusted by teams at</small><div class="proof-l"><span>Optum</span><span>IBM</span><span>TCS</span><span>Infosys</span><span>Wipro</span></div></div></div>
+
+<section class="sec" id="features"><div class="mx"><div class="sec-c"><div class="sec-tag rv" style="color:var(--ac)"><span style="display:inline-block;width:24px;height:1px;background:var(--ac)"></span>v7 AI Features</div><h2 class="sec-title rv d1">Claude AI powers<br>every recruiter decision.</h2><p class="sec-desc rv d2">From check-in to offer letter &#8212; every step covered.</p></div>
+<div class="bento">
+  <div class="bc span2 rv"><div class="bc-glow" style="background:var(--ac)"></div><div class="bc-ico" style="background:var(--acG)">&#128202;</div><h3>13 Interview Statuses</h3><p>Full pipeline: Registered &#8594; Checked In &#8594; Screening &#8594; Round 1 &#8594; Round 2 &#8594; HR &#8594; Offer &#8594; Selected. Plus Hold, Reject, No-Show, Blacklist. Every change tracked with audit trail.</p></div>
+  <div class="bc span2 rv d1"><div class="bc-glow" style="background:var(--cy)"></div><div class="bc-ico" style="background:var(--cyG)">&#128290;</div><h3>First-Come-First-Serve Queue</h3><p>Auto queue #1, #2, #3 on security check-in. Visible to admin, recruiter, security, and candidates. No more "who arrived first" arguments.</p></div>
+  <div class="bc rv d2"><div class="bc-glow" style="background:var(--ac)"></div><div class="bc-ico" style="background:var(--acG)">&#128101;</div><h3>Recruiter Controls</h3><p>8 status buttons + notes per candidate. Own the pipeline.</p></div>
+  <div class="bc rv d3"><div class="bc-glow" style="background:var(--am)"></div><div class="bc-ico" style="background:var(--amG)">&#128737;</div><h3>Security Desk</h3><p>PIN login. 2 buttons: Check In + No Show. Nothing else.</p></div>
+  <div class="bc rv d4"><div class="bc-glow" style="background:var(--cy)"></div><div class="bc-ico" style="background:var(--cyG)">&#128241;</div><h3>Offline-First PWA</h3><p>AI Resume Scanner. AI Role Matcher. Interview Questions. Feedback Summarizer. Drive Insights Chatbot. Works without internet. IndexedDB. Install anywhere.</p></div>
+  <div class="bc rv d5"><div class="bc-glow" style="background:var(--rs)"></div><div class="bc-ico" style="background:var(--rsG)">&#128279;</div><h3>63+ Integrations</h3><p>Assessment, ATS, HR, VMS India. Full API config.</p></div>
+  <div class="bc rv d6"><div class="bc-glow" style="background:var(--ac)"></div><div class="bc-ico" style="background:rgba(96,165,250,.1)">&#128231;</div><h3>Bulk Invite</h3><p>Email + WhatsApp + 13 channels. One click.</p></div>
+  <div class="bc rv d7"><div class="bc-glow" style="background:var(--am)"></div><div class="bc-ico" style="background:rgba(249,115,22,.08)">&#128269;</div><h3>Track Status</h3><p>Queue + status via token. No login needed.</p></div>
+</div></div></section>
+
+<section class="sec" style="background:var(--s1)"><div class="mx"><div class="sec-c"><div class="sec-tag rv" style="color:var(--cy)"><span style="display:inline-block;width:24px;height:1px;background:var(--cy)"></span>How It Works</div><h2 class="sec-title rv d1">Live in 3 minutes.</h2><p class="sec-desc rv d2">No IT team. No coding. No setup fees.</p></div>
+<div class="st-grid"><div class="st-card rv"><div class="st-n"></div><h4>Create Drive</h4><p>Org, date, venue, positions, slots, recruiters.</p></div><div class="st-card rv d1"><div class="st-n"></div><h4>Send Invites</h4><p>Email + 13 channels in one click.</p></div><div class="st-card rv d2"><div class="st-n"></div><h4>Check In</h4><p>Security scans. Queue + slot assigned. Documents checked.</p></div><div class="st-card rv d3"><div class="st-n"></div><h4>Interview</h4><p>Recruiters update 13 stages, rate candidates, AI queue prioritises.</p></div></div></div></section>
+
+<section class="sec" id="pricing" style="background:var(--s1)"><div class="mx"><div class="sec-c"><div class="sec-tag rv" style="color:var(--gr)"><span style="display:inline-block;width:24px;height:1px;background:var(--gr)"></span>Pricing</div><h2 class="sec-title rv d1">Start free. Scale when ready.</h2><p class="sec-desc rv d2">7-day trial. No credit card. Cancel anytime.</p></div>
+<div class="pg">
+  <div class="pc rv"><h3>Starter</h3><div class="pc-p" style="color:var(--t1)">&#8377;7,999<span style="font-size:.65rem;color:var(--t4)">/mo</span></div><div class="pc-per">$149/mo</div><div class="pc-f"><span class="ck">&#10003;</span>1 admin, 10 recruiters, 500 candidates</div><div class="pc-f"><span class="ck">&#10003;</span>13 statuses + queue</div><div class="pc-f"><span class="ck">&#10003;</span>Offline + CSV export</div><a href="#cta" class="pc-btn sec">Start Free</a></div>
+  <div class="pc pop rv d1"><div class="pc-tag">Most Popular</div><h3>Growth</h3><div class="pc-p" style="color:var(--ac2)">&#8377;19,999<span style="font-size:.65rem;color:var(--t4)">/mo</span></div><div class="pc-per">$349/mo &middot; Unlimited</div><div class="pc-f"><span class="ck">&#10003;</span>5 admins, 25 recruiters</div><div class="pc-f"><span class="ck">&#10003;</span>Bulk upload + invite</div><div class="pc-f"><span class="ck">&#10003;</span>Recruiter controls</div><a href="#cta" class="pc-btn pri">Get Growth &#8594;</a></div>
+  <div class="pc rv d2"><h3>Pro</h3><div class="pc-p" style="color:var(--rs)">&#8377;49,999<span style="font-size:.65rem;color:var(--t4)">/mo</span></div><div class="pc-per">$999/mo</div><div class="pc-f"><span class="ck">&#10003;</span>5 assessment APIs</div><div class="pc-f"><span class="ck">&#10003;</span>ATS + VMS sync</div><div class="pc-f"><span class="ck">&#10003;</span>Priority support</div><a href="#cta" class="pc-btn sec">Get Pro</a></div>
+  <div class="pc rv d3"><h3>Enterprise</h3><div class="pc-p" style="color:var(--am)">Custom</div><div class="pc-per">SSO &middot; White-label</div><div class="pc-f"><span class="ck">&#10003;</span>Unlimited everything</div><div class="pc-f"><span class="ck">&#10003;</span>63+ integrations</div><div class="pc-f"><span class="ck">&#10003;</span>SLA + audit logs</div><a href="https://wa.me/919071250522?text=Hi%2C%20interested%20in%20OfflineHire%20Enterprise!" target="_blank" class="pc-btn sec">Contact Sales</a></div>
+</div><p class="rv" style="text-align:center;font-size:.72rem;color:var(--t4);margin-top:1.3rem">Global: $999/mo Pro &middot; $2,999+/mo Enterprise &middot; Per-drive: &#8377;2,999/drive | Annual: 20% off</p></div></section>
+
+<section class="sec"><div class="mx"><div class="sec-c"><div class="sec-tag rv" style="color:var(--am)"><span style="display:inline-block;width:24px;height:1px;background:var(--am)"></span>Testimonials</div></div>
+<div class="tg"><div class="tc rv"><p class="tc-q">"13 statuses changed everything. Recruiters update directly. No more Excel chaos after drives."</p><div class="tc-w"><div class="tc-av" style="background:var(--ac)">RP</div><div><div class="tc-nm">Rajesh P.</div><div class="tc-rl">Sr. HR Manager</div></div></div></div><div class="tc rv d1"><p class="tc-q">"Queue system eliminated chaos. Candidates know their position. Security just scans and checks in."</p><div class="tc-w"><div class="tc-av" style="background:var(--cy)">AM</div><div><div class="tc-nm">Anita M.</div><div class="tc-rl">TA Lead, Staffing Agency</div></div></div></div><div class="tc rv d2"><p class="tc-q">"Bulk invite to 200 colleges. Candidates self-register. Saved us 3 hours per drive."</p><div class="tc-w"><div class="tc-av" style="background:var(--rs)">SK</div><div><div class="tc-nm">Suresh K.</div><div class="tc-rl">Campus Coordinator</div></div></div></div></div></div></section>
+
+<section class="sec" id="faq" style="background:var(--s1)"><div class="mx"><div class="sec-c"><div class="sec-tag rv" style="color:var(--cy)"><span style="display:inline-block;width:24px;height:1px;background:var(--cy)"></span>FAQ</div><h2 class="sec-title rv d1">Common Questions</h2></div>
+<div class="fq-list">
+  <div class="fq rv"><div class="fq-q" onclick="this.parentElement.classList.toggle('open')">What are the 13 interview statuses?<span class="ar">&#9660;</span></div><div class="fq-a">Registered, Checked In, Screening, In Progress, Round 1, Round 2, HR Round, Offer Waiting, Selected, On Hold, Rejected, No Show, Blacklisted.</div></div>
+  <div class="fq rv"><div class="fq-q" onclick="this.parentElement.classList.toggle('open')">How does the queue system work?<span class="ar">&#9660;</span></div><div class="fq-a">Security checks in a candidate &#8594; they get #1, #2, #3 based on entry time. First come, first serve. Visible everywhere.</div></div>
+  <div class="fq rv"><div class="fq-q" onclick="this.parentElement.classList.toggle('open')">Can recruiters update status?<span class="ar">&#9660;</span></div><div class="fq-a">Yes. 8 action buttons + notes field per candidate. Full audit trail with timestamps.</div></div>
+  <div class="fq rv"><div class="fq-q" onclick="this.parentElement.classList.toggle('open')">How much does it cost?<span class="ar">&#9660;</span></div><div class="fq-a">&#8377;7,999 to &#8377;49,999/mo. Per-drive: &#8377;2,999. Global: $149-$2,999+. 7-day free trial.</div></div>
+  <div class="fq rv"><div class="fq-q" onclick="this.parentElement.classList.toggle('open')">Does it work offline?<span class="ar">&#9660;</span></div><div class="fq-a">Completely. All data in IndexedDB. Auto-syncs when back online.</div></div>
+</div></div></section>
+
+<section class="cta-s" id="cta"><div class="mx">
+  <h2 class="sec-title rv" style="margin-bottom:.7rem">Start Your Free Trial</h2><p class="sec-desc rv d1" style="margin:0 auto 2rem;text-align:center;max-width:460px">Full access. No credit card. Personal onboarding.</p>
+  <div class="lf rv d2" id="lf"><h3>Get Started Free</h3><p class="lfs">We will reach out within 24 hours.</p>
+    <form onsubmit="sub(event)" id="lfm" novalidate>
+      <div class="f2"><div class="fg"><label class="fl">Full Name *</label><input type="text" class="fi" id="lN" placeholder="Your name"><div class="fe" id="eN">Required</div></div><div class="fg"><label class="fl">Email *</label><input type="email" class="fi" id="lE" placeholder="you&#64;company.com"><div class="fe" id="eE">Valid email</div></div></div>
+      <div class="f2"><div class="fg"><label class="fl">Phone *</label><input type="tel" class="fi" id="lP" placeholder="+91 XXXXX XXXXX"><div class="fe" id="eP">Required</div></div><div class="fg"><label class="fl">Company *</label><input type="text" class="fi" id="lC" placeholder="Organization"><div class="fe" id="eC">Required</div></div></div>
+      <div class="fg"><label class="fl">Drives per year?</label><select class="fsel" id="lD"><option value="">Select...</option><option>1-5</option><option>6-15</option><option>16-50</option><option>50+</option></select></div>
+      <button type="submit" class="fsub" id="sBtn">Start My Free Trial &#8594;</button>
+    </form><p class="fnote">7-day trial &middot; No credit card &middot; Cancel anytime</p></div>
+  <div class="lok" id="lok"><div class="big">&#127881;</div><h4>You're in!</h4><p>We will reach out within 24 hours.</p><div class="lok-b"><a href="https://wa.me/919071250522?text=Hi%2C%20I%20signed%20up%20for%20OfflineHire!" target="_blank" class="btn btn-wa">WhatsApp Us</a><a href="tel:+919071250522" class="btn btn-gh">Call Now</a></div></div>
+</div></section>
+
+<div class="ft"><div class="mx"><div class="ft-g"><div class="ft-br"><div class="logo"><div class="logo-mark">OH</div>OfflineHire</div><p>The operating system for walk-in recruitment drives. v7 with Claude AI powering resume scanning, role matching, interview questions, feedback summarization, and live drive insights.</p></div><div class="ft-cs"><div class="ft-c"><h4>Product</h4><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div><div class="ft-c"><h4>Connect</h4><a href="https://wa.me/919071250522" target="_blank">WhatsApp</a><a href="tel:+919071250522">+91 9071250522</a><a href="mailto:offlinehire&#64;gmail.com">Email</a></div></div></div><div class="ft-bt"><span>&#169; 2026 OfflineHire</span><span>offlinehire.com</span></div></div></div>
+
+<div class="flt"><a href="tel:+919071250522" class="fb fb-cl" title="Call"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></a><a href="https://wa.me/919071250522?text=Hi%2C%20interested%20in%20OfflineHire!" target="_blank" class="fb fb-wa" title="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a></div>
+
+<div class="md-bg" id="mdBg" onclick="if(event.target===this)closeA()"><div class="md-box"><button class="md-x" onclick="closeA()">&#10005;</button><h2>Lead Management</h2><p style="font-size:.72rem;color:var(--t4)">Password protected</p><div id="aL"><div class="ad-pw"><input type="password" id="aPw" placeholder="Password" onkeydown="if(event.key==='Enter')au()"><button onclick="au()">Unlock</button></div><p id="aE" style="color:var(--rd);font-size:.72rem;display:none">Wrong password</p></div><div id="aP" style="display:none"><div id="aI" style="font-size:.82rem;color:var(--t3);margin-bottom:.4rem"></div><div style="overflow-x:auto"><table class="ad-tbl"><thead><tr><th>#</th><th>Name</th><th>Email</th><th>Phone</th><th>Company</th><th>Date</th></tr></thead><tbody id="aT"></tbody></table></div><div style="display:flex;gap:.5rem"><button class="btn btn-ac" onclick="dl()" style="font-size:.78rem;padding:.48rem .9rem">Download CSV</button><button class="btn btn-gh" onclick="cl()" style="font-size:.78rem;padding:.48rem .9rem;color:var(--rd)">Clear All</button></div></div></div></div>
+
+<script>
+var ro=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('vis');ro.unobserve(x.target)}})},{threshold:0.04,rootMargin:'0px 0px -25px 0px'});document.querySelectorAll('.rv').forEach(function(el){ro.observe(el)});setTimeout(function(){document.querySelectorAll('.rv:not(.vis)').forEach(function(el){el.classList.add('vis')})},1300);
+function sub(e){e.preventDefault();document.querySelectorAll('.fi').forEach(function(f){f.classList.remove('err')});document.querySelectorAll('.fe').forEach(function(f){f.style.display='none'});var n=document.getElementById('lN').value.trim(),em=document.getElementById('lE').value.trim(),ph=document.getElementById('lP').value.trim(),co=document.getElementById('lC').value.trim(),ok=true;if(!n){document.getElementById('lN').classList.add('err');document.getElementById('eN').style.display='block';ok=false}var at=String.fromCharCode(64);if(!em||em.indexOf(at)<1||em.indexOf('.')<3){document.getElementById('lE').classList.add('err');document.getElementById('eE').style.display='block';ok=false}if(!ph||ph.replace(/\D/g,'').length<7){document.getElementById('lP').classList.add('err');document.getElementById('eP').style.display='block';ok=false}if(!co){document.getElementById('lC').classList.add('err');document.getElementById('eC').style.display='block';ok=false}if(!ok){document.getElementById('sBtn').style.animation='shake .4s';setTimeout(function(){document.getElementById('sBtn').style.animation=''},400);return}var ld={name:n,email:em,phone:ph,company:co,drives:document.getElementById('lD').value,ts:new Date().toISOString()};var ls=JSON.parse(localStorage.getItem('oh_leads')||'[]');ls.push(ld);localStorage.setItem('oh_leads',JSON.stringify(ls));document.getElementById('lfm').style.display='none';document.getElementById('lf').querySelector('h3').style.display='none';document.getElementById('lf').querySelector('.lfs').style.display='none';document.getElementById('lf').querySelector('.fnote').style.display='none';document.getElementById('lok').style.display='block';window.open('https://wa.me/919071250522?text=New%20OfflineHire%20Lead!%0A'+encodeURIComponent(n)+'%0A'+encodeURIComponent(em)+'%0A'+encodeURIComponent(ph)+'%0A'+encodeURIComponent(co),'_blank')}
+function openA(){document.getElementById('mdBg').classList.add('open')}
+function closeA(){document.getElementById('mdBg').classList.remove('open');document.getElementById('aP').style.display='none';document.getElementById('aL').style.display='block';document.getElementById('aPw').value='';document.getElementById('aE').style.display='none'}
+function au(){if(document.getElementById('aPw').value==='offlinehire2026'){document.getElementById('aL').style.display='none';document.getElementById('aP').style.display='block';rL()}else{document.getElementById('aE').style.display='block';document.getElementById('aPw').value=''}}
+function rL(){var ls=JSON.parse(localStorage.getItem('oh_leads')||'[]');document.getElementById('aI').innerHTML='<b>'+ls.length+'</b> leads';var tb=document.getElementById('aT');if(!ls.length){tb.innerHTML='<tr><td colspan="6" style="text-align:center;color:var(--t4);padding:1.2rem">No leads yet</td></tr>';return}tb.innerHTML=ls.map(function(l,i){return '<tr><td>'+(i+1)+'</td><td style="color:var(--w);font-weight:600">'+esc(l.name)+'</td><td>'+esc(l.email)+'</td><td>'+esc(l.phone)+'</td><td>'+esc(l.company)+'</td><td>'+new Date(l.ts).toLocaleDateString()+'</td></tr>'}).join('')}
+function esc(s){var d=document.createElement('div');d.textContent=s||'';return d.innerHTML}
+function dl(){var ls=JSON.parse(localStorage.getItem('oh_leads')||'[]');if(!ls.length)return alert('No leads');var h=['#','Name','Email','Phone','Company','Drives','Date'];var rw=ls.map(function(l,i){return[i+1,l.name,l.email,l.phone,l.company,l.drives||'',new Date(l.ts).toLocaleString()]});var csv='\uFEFF'+[h].concat(rw).map(function(r){return r.map(function(v){return '"'+String(v||'').replace(/"/g,'""')+'"'}).join(',')}).join('\n');var b=new Blob([csv],{type:'text/csv;charset=utf-8;'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download='OfflineHire_Leads_'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u)}
+function cl(){if(!confirm('Delete ALL leads?'))return;localStorage.removeItem('oh_leads');rL()}
 </script>
 </body>
 </html>
